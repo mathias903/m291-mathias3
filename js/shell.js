@@ -34,7 +34,8 @@ document.addEventListener("DOMContentLoaded", function () {
   // ---------- Page d'accueil ----------
   function rendreAccueil() {
     var liste = appareils();
-    $("#home-promos").innerHTML = (T1AS.configs ? T1AS.configs.banniere() : "") + (T1AS.boutique ? T1AS.boutique.banniere() : "");
+    $("#home-promos").innerHTML = T1AS.configs ? T1AS.configs.banniere() : "";       // la tâche principale, en haut
+    $("#home-news").innerHTML = T1AS.boutique ? T1AS.boutique.banniere() : "";       // les nouveautés, sous les appareils
     $("#home-count").textContent = liste.length + " appareils connectés";
     $("#devices").className = "devices " + shell.data.vue;
     $$("#view-toggle button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === shell.data.vue)); });

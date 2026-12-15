@@ -1083,3 +1083,11 @@ body.no-scroll { overflow: hidden; }
 #erreurs p { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--danger); background: rgba(255,138,138,.08); color: var(--danger); font-weight: 600; animation: slide-in .3s var(--ease); }
 .app-input[aria-invalid="true"], .app-select[aria-invalid="true"] { border-color: var(--danger); }
 .cfg-detail[hidden] { display: none; }
+
+/* Accueil : la config de jeu passe avant tout le reste (test de Sam) */
+.promos { grid-template-columns: 1fr; }
+.promo-cfg { min-height: 150px; padding: 26px 30px; }
+.promo-cfg .promo-txt strong { font-size: 30px; }
+.promo-cfg .promo-go { padding: 14px 22px; background: var(--accent); }
+.promo-cfg:hover .promo-go { background: #2463e6; }
+.home-news { margin-top: 22px; }

@@ -338,8 +338,8 @@ document.addEventListener("DOMContentLoaded", function () {
       var a = trouver(S.active);
       return '<a href="#configs" class="promo promo-cfg"' + (a ? ' style="--c1:' + a.couverture[0] + ";--c2:" + a.couverture[1] + '"' : "") + ">" +
         '<span class="promo-ic">' + T1AS.icon("gamepad") + "</span>" +
-        '<span class="promo-txt"><span class="promo-k">Config de jeu</span><strong>' + (a ? echap(a.nom) : "Aucune config active") + "</strong><span>" + (a ? a.souris.dpi + " DPI · mode " + MODE_NOM[a.pc.mode] + " · " + (a.casque.preset || "égaliseur perso") : "CS2, Valorant, LoL, WoW, travail… un clic et tout est réglé") + "</span></span>" +
-        '<span class="promo-go">Changer ' + T1AS.icon("back", "flip") + "</span></a>";
+        '<span class="promo-txt"><span class="promo-k">Config de jeu</span><strong>' + (a ? echap(a.nom) : "Tu joues à quoi ?") + "</strong><span>" + (a ? a.souris.dpi + " DPI · mode " + MODE_NOM[a.pc.mode] + " · " + (a.casque.preset || "égaliseur perso") : "Choisis ton jeu : la souris, le clavier, le casque et le PC se règlent en un clic.") + "</span></span>" +
+        '<span class="promo-go">' + (a ? "Changer de jeu " : "Choisir mon jeu ") + T1AS.icon("back", "flip") + "</span></a>";
     }
   };
 
