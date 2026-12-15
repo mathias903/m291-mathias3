@@ -75,7 +75,7 @@ Mis à jour le 15 décembre 2026.
 | 1. Site en ligne, data.json, fetch | 24 fiches chargées par `fetch` | publier sur mediamatique.ch |
 | 2. Recherche, filtre, formulaire | fait | |
 | 3. Micro-interactions, responsive, SVG | fait | |
-| 4. Commits | en cours | au moins un commit par semaine jusqu'au rendu |
+| 4. Commits | en cours, avec un trou entre le 24 novembre et le 15 décembre (voir le journal de travail) | au moins un commit par semaine jusqu'au rendu |
 | 5. README et journal IA | en cours | mes corrections à la main |
 | 6. Tests | plan de test écrit | test croisé, deux corrections, nouveau test |
 | 7. UX.md | parties 1, 2, 3 et 5 | partie 4, après le test croisé |
@@ -83,6 +83,16 @@ Mis à jour le 15 décembre 2026.
 | 9. Rendu professionnel | en cours | repasser les 8 contrôles sur le site publié |
 | 10. HTML, CSS, JavaScript seuls | fait | |
 | 11. Release | pas commencé | à la dernière séance |
+
+## Journal de travail
+
+T1AS Control a été développé dans un dossier sur mon PC, hors du dépôt, puis ajouté sur GitHub le 15 décembre 2026. Il n'y a donc pas de commit entre le 24 novembre et le 15 décembre. Les dates ci-dessous viennent des fichiers de ce dossier.
+
+| Date | Ce qui a été fait | Où |
+| --- | --- | --- |
+| 24 novembre 2026 | Données et scripts de la version boutique (produits, configurateur), abandonnée ensuite | dossier local |
+| 1er décembre 2026 | Passage de la boutique à l'application T1AS Control : PC, clavier, souris, casque, lampe, configs de jeu, nouveautés | dossier local |
+| 15 décembre 2026 | Ajout au dépôt, `data.json` et `fetch`, formulaire `#erreurs`, icônes SVG, UX.md et plan de test | commits du 15 décembre |
 
 ## Autres dossiers du dépôt
 
