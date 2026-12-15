@@ -183,6 +183,25 @@ document.addEventListener("DOMContentLoaded", function () {
       '<span class="cfg-row-txt"><strong>' + nom + "</strong><span>" + (ok ? valeurs : "Pas connectée · ajoute-la depuis Mes appareils") + "</span></span>" + (ok && extra ? extra : "") +
       '<span class="cfg-state" aria-hidden="true"></span></li>';
   }
+  // Les mots techniques, expliqués simplement. « si » dit dans quelles configs le mot apparaît.
+  var MOTS = [
+    { mot: "DPI", sens: "La vitesse de la souris. Plus le chiffre est haut, plus le curseur va loin quand tu la bouges.", si: function () { return true; } },
+    { mot: "eDPI", sens: "Les DPI multipliés par la sensibilité du jeu. Ça sert à comparer ta vitesse avec celle d'un autre joueur.", si: function () { return true; } },
+    { mot: "Hz", sens: "Combien de fois par seconde la souris donne sa position au PC.", si: function () { return true; } },
+    { mot: "Motion Sync", sens: "La souris envoie sa position au bon moment, le mouvement est plus régulier.", si: function (c) { return c.souris.motion; } },
+    { mot: "Activation", sens: "La distance à enfoncer pour que la touche réagisse. Plus elle est courte, plus c'est rapide.", si: function () { return true; } },
+    { mot: "Rapid Trigger", sens: "La touche se relâche dès que ton doigt remonte un peu.", si: function (c) { return c.clavier.rapid; } },
+    { mot: "Snap Tap", sens: "Si tu appuies à gauche et à droite en même temps, la dernière touche gagne.", si: function (c) { return c.clavier.snap; } },
+    { mot: "Égaliseur", sens: "Il monte ou baisse certains sons, par exemple les bruits de pas.", si: function () { return true; } },
+    { mot: "7.1", sens: "Un son qui donne l'impression de venir de tout autour de toi.", si: function (c) { return c.casque.surround; } },
+    { mot: "Antibruit", sens: "Il enlève les bruits autour de toi dans ton micro.", si: function (c) { return c.casque.nr !== "off"; } }
+  ];
+  function motsExpliques(c) {
+    return '<details class="cfg-mots"><summary>C\'est quoi ces mots ?</summary><dl>' + MOTS.filter(function (m) { return m.si(c); }).map(function (m) {
+      return "<div><dt>" + m.mot + "</dt><dd>" + m.sens + "</dd></div>";
+    }).join("") + "</dl></details>";
+  }
+
   function rendreDetail() {
     var c = trouver(choisie) || fiches[0];
     $("#cfg-detail").hidden = !c || etatChargement !== "pret";
@@ -195,6 +214,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<p class="cfg-desc">' + echap(c.description) + "</p>" +
       (c.pourquoi ? '<ul class="cfg-why">' + c.pourquoi.map(function (p) { return "<li>" + echap(p) + "</li>"; }).join("") + "</ul>" : "") +
       '<h3 class="cfg-h">Ce qui va changer</h3>' +
+      motsExpliques(c) +
       '<ul class="cfg-rows">' +
       ligne("pc", "gauge", "PC T1AS Vortex", "Mode " + MODE_NOM[c.pc.mode]) +
       ligne("souris", "mouse", "Souris Glide Pro", c.souris.dpi + " DPI · " + c.souris.poll + " Hz · eDPI " + edpi + (c.souris.motion ? " · Motion Sync" : "")) +

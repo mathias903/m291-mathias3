@@ -1091,3 +1091,10 @@ body.no-scroll { overflow: hidden; }
 .promo-cfg .promo-go { padding: 14px 22px; background: var(--accent); }
 .promo-cfg:hover .promo-go { background: #2463e6; }
 .home-news { margin-top: 22px; }
+
+/* Configs : les mots techniques expliqués (test de Sam) */
+.cfg-mots { margin-bottom: 14px; border: 1px solid var(--line-3); border-radius: 14px; }
+.cfg-mots summary { min-height: 44px; padding: 10px 14px; font-weight: 600; color: var(--accent-2); cursor: pointer; }
+.cfg-mots dl { display: grid; gap: 10px; padding: 4px 14px 14px; }
+.cfg-mots dt { font-weight: 700; color: #fff; }
+.cfg-mots dd { color: var(--muted); }
