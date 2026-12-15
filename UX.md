@@ -10,9 +10,9 @@
 
 | Écran du brief | Ce que le site fait | Écart avec le brief ? | Où le voir |
 | --- | --- | --- | --- |
-| Mes appareils | Une carte par appareil connecté et une bannière avec la config active | Une bannière « Nouveautés » en plus, pour montrer les nouveaux produits T1AS | La page d'accueil |
+| Mes appareils | Une grande bannière avec la config active, puis une carte par appareil connecté | Une bannière « Nouveautés » en plus, sous les appareils, pour montrer les nouveaux produits T1AS | La page d'accueil |
 | Configs de jeu | 24 cartes chargées depuis `data.json`, une recherche et un filtre par type de jeu | aucune | Le lien « Configs », en haut à droite |
-| Détail d'une config | Trois raisons, la liste de ce qui change sur chaque appareil, le bouton « Appliquer à mes appareils » | Des cases à cocher en plus, pour garder le réglage d'un appareil | Page « Configs de jeu », panneau de droite (sous les cartes sur téléphone) |
+| Détail d'une config | Trois raisons, la liste de ce qui change sur chaque appareil, le bouton « Appliquer à mes appareils » | Des cases à cocher en plus, pour garder le réglage d'un appareil, et les mots techniques expliqués | Page « Configs de jeu », panneau de droite (sous les cartes sur téléphone) |
 | Créer ma config | Un nom et un usage, puis les réglages du moment sont enregistrés | aucune | Page « Configs de jeu », sous les cartes |
 
 Liens utiles : [design/brief.md](design/brief.md) · [design/maquette-finale.html](design/maquette-finale.html) · [design/choix.md](design/choix.md)
@@ -29,12 +29,12 @@ Liens utiles : [design/brief.md](design/brief.md) · [design/maquette-finale.htm
 
 ## 4. Ce que le test a changé
 
-- **Ce qu'on a observé :**
-- **Ce que j'ai changé :**
-- **Commit :**
-- **Avant / après :**
+- **Ce qu'on a observé :** Sam est allé voir les Nouveautés en premier, avant les configs de jeu · `TESTS.md`, partie 2
+- **Ce que j'ai changé :** sur l'accueil, la config de jeu passe seule en haut, en plus grand, et les nouveautés descendent sous les appareils.
+- **Commit :** https://github.com/mathias903/m291-mathias3/commit/f1454484967a853792b760ecc547f2d25db6dcbd
+- **Avant / après :** [avant](design/iteration/avant.png), deux bannières de même taille côte à côte · [après](design/iteration/apres.png), une seule grande bannière « Tu joues à quoi ? »
 
 ## 5. Ce qui reste faible
 
-- **Le point le plus faible du site pour la persona :** la lisibilité des mots techniques. Dans « Ce qui va changer », Noah lit « Rapid Trigger », « Motion Sync » ou « eDPI » sans explication sur place.
-- **Ce que je changerais avec une semaine de plus :** une courte définition qui s'ouvre quand on clique sur chaque mot technique.
+- **Le point le plus faible du site pour la persona :** la navigation sur téléphone. À 390 px, le détail d'une config est sous les 24 cartes, à environ 7250 px du haut de la page. La page y descend toute seule quand on touche une carte, mais pour changer de jeu, Noah doit tout remonter.
+- **Ce que je changerais avec une semaine de plus :** ouvrir le détail par-dessus les cartes sur téléphone, avec un bouton pour le fermer.
