@@ -62,6 +62,9 @@ document.addEventListener("DOMContentLoaded", function () {
     appareils().forEach(function (d) { var m = $(".dcard-" + d.id + " .dcard-meta"); if (m) m.innerHTML = d.meta(); });
   }, 2000);
 
+  // la bannière « Config de jeu » attend que data.json soit chargé
+  document.addEventListener("configs-chargees", function () { if (!$("#page-accueil").hidden) rendreAccueil(); });
+
   // ---------- Recherche d'un nouvel appareil ----------
   var modal = $("#scan-modal");
   document.addEventListener("click", function (e) {

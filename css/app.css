@@ -1064,3 +1064,18 @@ body.no-scroll { overflow: hidden; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 .filtres button[aria-pressed="true"] span { opacity: 1; }
+
+/* Configs : messages d'état, recherche et erreurs du formulaire */
+.cfg-etat { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 18px; padding: 20px 22px; border-radius: 18px; border: 1px dashed var(--line-2); color: var(--muted); }
+.cfg-etat.vide { display: none; }
+.cfg-etat p { flex: 1; min-width: 220px; }
+.cfg-etat.erreur { border: 1px solid var(--danger); color: var(--danger); }
+.cfg-etat.chargement::before { content: ""; width: 22px; height: 22px; border-radius: 50%; border: 3px solid rgba(143,180,255,.25); border-top-color: var(--accent-2); animation: spin .7s linear infinite; }
+.search input { padding-right: 48px; }
+.search-x { position: absolute; right: 3px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.search-x .ic { position: static; translate: none; }
+.search-x:hover { color: #fff; }
+.search input:placeholder-shown + .search-x { display: none; }
+#erreurs p { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--danger); background: rgba(255,138,138,.08); color: var(--danger); font-weight: 600; animation: slide-in .3s var(--ease); }
+.app-input[aria-invalid="true"], .app-select[aria-invalid="true"] { border-color: var(--danger); }
+.cfg-detail[hidden] { display: none; }

@@ -594,19 +594,21 @@
     </div>
     <div class="toolbar">
       <div class="chips-app filtres" id="cfg-filtres" role="group" aria-label="Catégories"></div>
-      <div class="search"><label for="cfg-search" class="sr-only">Chercher un jeu</label><span data-icon="search"></span><input type="search" id="cfg-search" class="app-input" placeholder="Chercher un jeu…"></div>
+      <div class="search"><label for="cfg-search" class="sr-only">Chercher un jeu</label><span data-icon="search"></span><input type="text" id="cfg-search" class="app-input" placeholder="Chercher un jeu…" autocomplete="off"><button type="button" id="cfg-effacer" class="search-x"><span data-icon="x"></span><span class="sr-only">Effacer la recherche</span></button></div>
     </div>
     <div class="cfg-layout">
       <div>
+        <div class="cfg-etat" id="etat"><p id="etat-texte" role="status" aria-live="polite"></p><button type="button" class="app-btn" id="etat-action" hidden></button></div>
         <ul class="cfg-grid" id="cfg-grid"></ul>
-        <form class="panel cfg-new" id="cfg-new">
+        <form class="panel cfg-new" id="cfg-new" novalidate>
           <h2>Créer ma config</h2>
           <p class="hint">Règle tes appareils comme tu aimes, puis enregistre tout dans une config à toi.</p>
           <div class="cfg-new-row">
             <div class="slider"><label for="cfg-new-nom">Nom de la config</label><input id="cfg-new-nom" class="app-input" maxlength="24" placeholder="Ex. : Ranked du soir"></div>
+            <div class="slider"><label for="cfg-new-cat">Pour quoi ?</label><select id="cfg-new-cat" class="app-select"><option value="">Choisir…</option><option value="fps">FPS tactique</option><option value="br">Battle royale</option><option value="moba">MOBA</option><option value="mmo">MMO</option><option value="sport">Sport et course</option><option value="solo">Aventure et création</option><option value="travail">Travail et détente</option></select></div>
             <button type="submit" class="app-btn primary"><span data-icon="save"></span><span>Enregistrer mes réglages</span></button>
           </div>
-          <p class="cfg-msg" id="cfg-new-msg" role="status" aria-live="polite"></p>
+          <div id="erreurs" role="alert"></div>
         </form>
       </div>
       <aside class="panel cfg-detail" id="cfg-detail" aria-labelledby="cfg-d-titre"></aside>
@@ -728,7 +730,7 @@
           <h2>Réinitialiser</h2>
           <p class="muted-2" style="margin-bottom:14px">Efface tous tes profils et réglages enregistrés sur cet ordinateur.</p>
           <button type="button" class="app-btn danger" id="set-reset">Réinitialiser l'appli</button>
-          <p class="muted-2" style="margin-top:18px;font-size:13px">T1AS Control 1.0 · Les mesures sont simulées dans le navigateur pour ce projet scolaire.</p>
+          <p class="muted-2" style="margin-top:18px;font-size:13px">T1AS Control 2.0 · Les mesures sont simulées dans le navigateur pour ce projet scolaire.</p>
         </div>
       </div>
     </div>

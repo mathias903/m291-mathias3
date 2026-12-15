@@ -1,0 +1,438 @@
+[
+  {
+    "id": "cs2",
+    "nom": "Counter-Strike 2",
+    "court": "CS2",
+    "categorie": "fps",
+    "description": "Précision maximale pour tenir les angles et faire des one-taps.",
+    "pourquoi": [
+      "400 DPI et une sensibilité de 2 : le standard des pros pour viser au bras.",
+      "Rapid Trigger à 0,1 mm pour des counter-strafes instantanés.",
+      "Son stéréo et égaliseur FPS : les pas ressortent sans écho artificiel."
+    ],
+    "couverture": ["#f59e0b", "#3b2203"],
+    "couleur": "#f59e0b",
+    "pc": {"mode": "turbo"},
+    "souris": {"dpi": 400, "sens": 2, "poll": "4000", "angle": false, "motion": false},
+    "clavier": {"actuation": 0.4, "rapid": true, "sens": 0.1, "snap": false, "effet": "static", "win": true},
+    "casque": {"preset": "FPS", "surround": false, "nr": "fort"}
+  },
+  {
+    "id": "valorant",
+    "nom": "Valorant",
+    "court": "VAL",
+    "categorie": "fps",
+    "description": "Réglages compétitifs pour les duels et les peeks rapides.",
+    "pourquoi": [
+      "800 DPI × 0,35 = 280 eDPI, dans la moyenne des joueurs Radiant.",
+      "Snap Tap : la dernière direction gagne, ton personnage s'arrête net pour tirer.",
+      "8000 Hz sur la souris pour un suivi ultra fluide sur écran 240 Hz."
+    ],
+    "couverture": ["#ff4655", "#3d0a10"],
+    "couleur": "#ff4655",
+    "pc": {"mode": "turbo"},
+    "souris": {"dpi": 800, "sens": 0.35, "poll": "8000", "angle": false, "motion": false},
+    "clavier": {"actuation": 0.3, "rapid": true, "sens": 0.05, "snap": true, "effet": "static", "win": true},
+    "casque": {"preset": "FPS", "surround": false, "nr": "fort"}
+  },
+  {
+    "id": "overwatch",
+    "nom": "Overwatch 2",
+    "court": "OW2",
+    "categorie": "fps",
+    "description": "Des combats d'équipe rapides avec des héros très différents.",
+    "pourquoi": [
+      "800 DPI : assez rapide pour suivre les héros qui volent ou se téléportent.",
+      "Motion Sync activé pour garder la visée régulière sur une cible qui bouge.",
+      "Son 7.1 pour savoir de quel côté arrive une attaque ultime."
+    ],
+    "couverture": ["#f97316", "#1f2937"],
+    "couleur": "#f97316",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 800, "sens": 5, "poll": "4000", "angle": false, "motion": true},
+    "clavier": {"actuation": 0.6, "rapid": true, "sens": 0.15, "snap": false, "effet": "static", "win": true},
+    "casque": {"preset": "FPS", "surround": true, "nr": "leger"}
+  },
+  {
+    "id": "r6",
+    "nom": "Rainbow Six Siege",
+    "court": "R6",
+    "categorie": "fps",
+    "description": "Chaque bruit compte : il faut écouter avant de tirer.",
+    "pourquoi": [
+      "Son stéréo et égaliseur FPS : les pas et les gadgets s'entendent à travers les murs.",
+      "400 DPI pour tenir un angle sans trembler.",
+      "Touche Windows bloquée : pas de retour au bureau en plein round."
+    ],
+    "couverture": ["#64748b", "#0b1220"],
+    "couleur": "#ffffff",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 400, "sens": 10, "poll": "4000", "angle": false, "motion": false},
+    "clavier": {"actuation": 0.8, "rapid": true, "sens": 0.2, "snap": false, "effet": "static", "win": true},
+    "casque": {"preset": "FPS", "surround": false, "nr": "fort"}
+  },
+  {
+    "id": "apex",
+    "nom": "Apex Legends",
+    "court": "APX",
+    "categorie": "br",
+    "description": "Du tracking et des combats à longue distance sur grandes maps.",
+    "pourquoi": [
+      "Motion Sync activé pour un tracking plus régulier pendant les sprays.",
+      "Son 7.1 pour repérer les escouades autour de toi.",
+      "Mode Performance : beaucoup d'images par seconde sans faire hurler les ventilos."
+    ],
+    "couverture": ["#f97316", "#3a1405"],
+    "couleur": "#f97316",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 800, "sens": 1.6, "poll": "4000", "angle": false, "motion": true},
+    "clavier": {"actuation": 0.8, "rapid": true, "sens": 0.2, "snap": false, "effet": "static", "win": true},
+    "casque": {"preset": "FPS", "surround": true, "nr": "leger"}
+  },
+  {
+    "id": "fortnite",
+    "nom": "Fortnite",
+    "court": "FN",
+    "categorie": "br",
+    "description": "Construction rapide et édition : chaque milliseconde compte.",
+    "pourquoi": [
+      "Activation à 1 mm : les touches de construction réagissent tout de suite.",
+      "Rapid Trigger pour spammer les éditions sans rater d'appui.",
+      "Éclairage vague pour l'ambiance, ça ne coûte rien en performance."
+    ],
+    "couverture": ["#8b5cf6", "#1e0b45"],
+    "couleur": "#8b5cf6",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 800, "sens": 0.08, "poll": "4000", "angle": false, "motion": true},
+    "clavier": {"actuation": 1, "rapid": true, "sens": 0.3, "snap": false, "effet": "wave", "win": true},
+    "casque": {"preset": "FPS", "surround": true, "nr": "leger"}
+  },
+  {
+    "id": "warzone",
+    "nom": "Call of Duty: Warzone",
+    "court": "WZ",
+    "categorie": "br",
+    "description": "De longues parties avec des tirs de près et de très loin.",
+    "pourquoi": [
+      "800 DPI : un bon milieu entre le combat rapproché et la lunette.",
+      "Mode Turbo : la grande carte demande beaucoup au processeur.",
+      "Son 7.1 pour situer les véhicules et les parachutes."
+    ],
+    "couverture": ["#65a30d", "#131a08"],
+    "couleur": "#65a30d",
+    "pc": {"mode": "turbo"},
+    "souris": {"dpi": 800, "sens": 6, "poll": "4000", "angle": false, "motion": true},
+    "clavier": {"actuation": 0.8, "rapid": true, "sens": 0.2, "snap": false, "effet": "static", "win": true},
+    "casque": {"preset": "FPS", "surround": true, "nr": "leger"}
+  },
+  {
+    "id": "pubg",
+    "nom": "PUBG: Battlegrounds",
+    "court": "PUBG",
+    "categorie": "br",
+    "description": "Du tir réaliste avec beaucoup de recul à contrôler.",
+    "pourquoi": [
+      "800 DPI et Motion Sync : le mouvement vers le bas reste régulier pendant le recul.",
+      "Activation à 1 mm : se pencher et viser en même temps reste confortable.",
+      "Son 7.1 pour trouver la direction d'un tir lointain."
+    ],
+    "couverture": ["#eab308", "#2a1f05"],
+    "couleur": "#eab308",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 800, "sens": 1.2, "poll": "4000", "angle": false, "motion": true},
+    "clavier": {"actuation": 1, "rapid": true, "sens": 0.3, "snap": false, "effet": "static", "win": true},
+    "casque": {"preset": "FPS", "surround": true, "nr": "leger"}
+  },
+  {
+    "id": "lol",
+    "nom": "League of Legends",
+    "court": "LoL",
+    "categorie": "moba",
+    "description": "Beaucoup de clics, de raccourcis et de grands mouvements de caméra.",
+    "pourquoi": [
+      "1600 DPI : tu traverses l'écran sans lever la souris.",
+      "Activation à 1,5 mm : pas de sort lancé par erreur en effleurant une touche.",
+      "Égaliseur plat pour entendre les annonces et les sorts de façon naturelle."
+    ],
+    "couverture": ["#c89b3c", "#0a1a2a"],
+    "couleur": "#c89b3c",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 1600, "sens": 1, "poll": "1000", "angle": false, "motion": true},
+    "clavier": {"actuation": 1.5, "rapid": false, "sens": 0.3, "snap": false, "effet": "static", "win": true},
+    "casque": {"preset": "Plat", "surround": false, "nr": "leger"}
+  },
+  {
+    "id": "dota",
+    "nom": "Dota 2",
+    "court": "DOTA",
+    "categorie": "moba",
+    "description": "Des parties longues où chaque sort lancé trop tôt coûte cher.",
+    "pourquoi": [
+      "1600 DPI : la caméra et le curseur traversent la carte rapidement.",
+      "Activation à 1,8 mm : les objets et les sorts ne partent pas par erreur.",
+      "Égaliseur plat : les voix des héros restent naturelles."
+    ],
+    "couverture": ["#dc2626", "#220606"],
+    "couleur": "#dc2626",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 1600, "sens": 1, "poll": "1000", "angle": false, "motion": true},
+    "clavier": {"actuation": 1.8, "rapid": false, "sens": 0.3, "snap": false, "effet": "static", "win": true},
+    "casque": {"preset": "Plat", "surround": false, "nr": "leger"}
+  },
+  {
+    "id": "wow",
+    "nom": "World of Warcraft",
+    "court": "WoW",
+    "categorie": "mmo",
+    "description": "Des raids de plusieurs heures avec beaucoup de sorts sur le clavier.",
+    "pourquoi": [
+      "Activation à 2 mm : confortable pour de longues sessions.",
+      "Son 7.1 et égaliseur Films pour profiter des musiques et des ambiances.",
+      "Fais tes macros de rotation dans l'onglet Touches & macros du clavier."
+    ],
+    "couverture": ["#0ea5e9", "#06233a"],
+    "couleur": "#0ea5e9",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 1600, "sens": 1, "poll": "1000", "angle": false, "motion": true},
+    "clavier": {"actuation": 2, "rapid": false, "sens": 0.3, "snap": false, "effet": "wave", "win": true},
+    "casque": {"preset": "Films", "surround": true, "nr": "leger"}
+  },
+  {
+    "id": "ffxiv",
+    "nom": "Final Fantasy XIV",
+    "court": "FF14",
+    "categorie": "mmo",
+    "description": "Un MMO à histoire avec une musique qui mérite d'être écoutée.",
+    "pourquoi": [
+      "Égaliseur Films et son 7.1 pour la musique et les cinématiques.",
+      "Activation à 2 mm : les doigts peuvent rester posés sur les touches.",
+      "Éclairage en respiration, calme pour les longues soirées."
+    ],
+    "couverture": ["#6366f1", "#0c0d2e"],
+    "couleur": "#6366f1",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 1600, "sens": 1, "poll": "1000", "angle": false, "motion": true},
+    "clavier": {"actuation": 2, "rapid": false, "sens": 0.3, "snap": false, "effet": "breath", "win": true},
+    "casque": {"preset": "Films", "surround": true, "nr": "leger"}
+  },
+  {
+    "id": "rocket",
+    "nom": "Rocket League",
+    "court": "RL",
+    "categorie": "sport",
+    "description": "Des matchs de cinq minutes où les réflexes font la différence.",
+    "pourquoi": [
+      "Activation à 0,8 mm : le saut et le boost partent tout de suite.",
+      "Rapid Trigger pour enchaîner les doubles sauts.",
+      "Mode Performance pour garder une image fluide dans les replays."
+    ],
+    "couverture": ["#2563eb", "#0a1633"],
+    "couleur": "#2563eb",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 1600, "sens": 1, "poll": "1000", "angle": false, "motion": true},
+    "clavier": {"actuation": 0.8, "rapid": true, "sens": 0.2, "snap": false, "effet": "static", "win": true},
+    "casque": {"preset": "Plat", "surround": true, "nr": "leger"}
+  },
+  {
+    "id": "fc26",
+    "nom": "EA Sports FC 26",
+    "court": "FC26",
+    "categorie": "sport",
+    "description": "Un match entre amis, avec l'ambiance du stade.",
+    "pourquoi": [
+      "Son 7.1 pour entendre le public tout autour.",
+      "Mode Équilibré : le jeu n'a pas besoin de toute la puissance du PC.",
+      "La plupart des joueurs sont à la manette, le clavier reste en réglage normal."
+    ],
+    "couverture": ["#16a34a", "#06210f"],
+    "couleur": "#16a34a",
+    "pc": {"mode": "equilibre"},
+    "souris": {"dpi": 1600, "sens": 1, "poll": "1000", "angle": false, "motion": true},
+    "clavier": {"actuation": 1.5, "rapid": false, "sens": 0.3, "snap": false, "effet": "static", "win": true},
+    "casque": {"preset": "Films", "surround": true, "nr": "leger"}
+  },
+  {
+    "id": "forza",
+    "nom": "Forza Horizon 5",
+    "court": "FH5",
+    "categorie": "sport",
+    "description": "Rouler longtemps dans de grands paysages.",
+    "pourquoi": [
+      "Mode Performance : les décors ouverts chargent la carte graphique.",
+      "Activation à 2 mm pour doser un peu mieux le volant au clavier.",
+      "Égaliseur Films pour les moteurs et la radio."
+    ],
+    "couverture": ["#db2777", "#2b0819"],
+    "couleur": "#db2777",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 1600, "sens": 1, "poll": "1000", "angle": false, "motion": true},
+    "clavier": {"actuation": 2, "rapid": false, "sens": 0.3, "snap": false, "effet": "wave", "win": true},
+    "casque": {"preset": "Films", "surround": true, "nr": "off"}
+  },
+  {
+    "id": "minecraft",
+    "nom": "Minecraft",
+    "court": "MC",
+    "categorie": "solo",
+    "description": "Construire tranquillement ou survivre avec des amis.",
+    "pourquoi": [
+      "1200 DPI : précis pour poser des blocs, rapide pour regarder autour.",
+      "Mode Équilibré : le jeu est léger, les ventilateurs restent discrets.",
+      "Son stéréo : on entend bien de quel côté vient un creeper."
+    ],
+    "couverture": ["#22c55e", "#1c2a10"],
+    "couleur": "#22c55e",
+    "pc": {"mode": "equilibre"},
+    "souris": {"dpi": 1200, "sens": 1, "poll": "1000", "angle": false, "motion": true},
+    "clavier": {"actuation": 1.5, "rapid": false, "sens": 0.3, "snap": false, "effet": "wave", "win": true},
+    "casque": {"preset": "Plat", "surround": false, "nr": "leger"}
+  },
+  {
+    "id": "gta",
+    "nom": "Grand Theft Auto V",
+    "court": "GTA",
+    "categorie": "solo",
+    "description": "Passer de la voiture au tir sans changer de réglage.",
+    "pourquoi": [
+      "1200 DPI : un compromis entre la conduite et la visée.",
+      "Mode Performance pour garder la ville fluide.",
+      "Égaliseur Films pour la radio et les dialogues."
+    ],
+    "couverture": ["#0d9488", "#04211f"],
+    "couleur": "#0d9488",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 1200, "sens": 1, "poll": "1000", "angle": false, "motion": true},
+    "clavier": {"actuation": 1.5, "rapid": false, "sens": 0.3, "snap": false, "effet": "static", "win": true},
+    "casque": {"preset": "Films", "surround": true, "nr": "leger"}
+  },
+  {
+    "id": "elden",
+    "nom": "Elden Ring",
+    "court": "ER",
+    "categorie": "solo",
+    "description": "Des combats difficiles où une esquive ratée ne pardonne pas.",
+    "pourquoi": [
+      "Activation à 1 mm : l'esquive part vite, sans partir toute seule.",
+      "Mode Performance : une image stable aide à lire les attaques.",
+      "Son 7.1 pour repérer un ennemi dans le dos."
+    ],
+    "couverture": ["#ca8a04", "#1d1503"],
+    "couleur": "#ca8a04",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 1200, "sens": 1, "poll": "1000", "angle": false, "motion": true},
+    "clavier": {"actuation": 1, "rapid": false, "sens": 0.3, "snap": false, "effet": "breath", "win": true},
+    "casque": {"preset": "Films", "surround": true, "nr": "off"}
+  },
+  {
+    "id": "cyberpunk",
+    "nom": "Cyberpunk 2077",
+    "court": "CP77",
+    "categorie": "solo",
+    "description": "Un jeu solo très beau qui demande beaucoup au PC.",
+    "pourquoi": [
+      "Mode Turbo : la ville de nuit utilise toute la carte graphique.",
+      "Son 7.1 et égaliseur Films pour la bande-son.",
+      "1200 DPI pour explorer et viser sans changer de palier."
+    ],
+    "couverture": ["#facc15", "#332a02"],
+    "couleur": "#facc15",
+    "pc": {"mode": "turbo"},
+    "souris": {"dpi": 1200, "sens": 1, "poll": "1000", "angle": false, "motion": true},
+    "clavier": {"actuation": 1.5, "rapid": false, "sens": 0.3, "snap": false, "effet": "static", "win": true},
+    "casque": {"preset": "Films", "surround": true, "nr": "off"}
+  },
+  {
+    "id": "sims",
+    "nom": "Les Sims 4",
+    "court": "SIMS",
+    "categorie": "solo",
+    "description": "Construire une maison et gérer une famille, sans stress.",
+    "pourquoi": [
+      "Mode Silencieux : le jeu est léger, le PC ne fait pas de bruit.",
+      "1600 DPI : la souris fait presque tout dans ce jeu.",
+      "Touche Windows active pour passer facilement au navigateur."
+    ],
+    "couverture": ["#10b981", "#05291f"],
+    "couleur": "#10b981",
+    "pc": {"mode": "silence"},
+    "souris": {"dpi": 1600, "sens": 1, "poll": "1000", "angle": false, "motion": true},
+    "clavier": {"actuation": 2, "rapid": false, "sens": 0.3, "snap": false, "effet": "spectrum", "win": false},
+    "casque": {"preset": "Plat", "surround": false, "nr": "leger"}
+  },
+  {
+    "id": "travail",
+    "nom": "Mode travail",
+    "court": "PRO",
+    "categorie": "travail",
+    "description": "Calme, confortable et prêt pour les visios.",
+    "pourquoi": [
+      "PC en mode Silencieux : les ventilateurs se font oublier.",
+      "Égaliseur Voix et réduction de bruit forte pour les appels Teams ou Zoom.",
+      "Lampe en lumière du jour, la touche Windows reste active."
+    ],
+    "couverture": ["#e2e8f0", "#1e293b"],
+    "couleur": "#ffffff",
+    "pc": {"mode": "silence"},
+    "souris": {"dpi": 1600, "sens": 1, "poll": "1000", "angle": true, "motion": true},
+    "clavier": {"actuation": 2, "rapid": false, "sens": 0.3, "snap": false, "effet": "static", "win": false},
+    "casque": {"preset": "Voix", "surround": false, "nr": "fort"},
+    "lampe": {"on": true, "bright": 70, "k": 5600}
+  },
+  {
+    "id": "stream",
+    "nom": "Streaming",
+    "court": "LIVE",
+    "categorie": "travail",
+    "description": "Joue et parle à ton chat avec une image et un son propres.",
+    "pourquoi": [
+      "Lampe neutre à 85 % : ton visage est bien éclairé sur la webcam.",
+      "Micro avec réduction de bruit forte : pas de bruit de clavier dans le stream.",
+      "Éclairage en respiration, joli à l'écran sans être agressif."
+    ],
+    "couverture": ["#db2777", "#2a0716"],
+    "couleur": "#db2777",
+    "pc": {"mode": "performance"},
+    "souris": {"dpi": 1600, "sens": 1, "poll": "2000", "angle": false, "motion": true},
+    "clavier": {"actuation": 1.5, "rapid": false, "sens": 0.3, "snap": false, "effet": "breath", "win": true},
+    "casque": {"preset": "Voix", "surround": false, "nr": "fort"},
+    "lampe": {"on": true, "bright": 85, "k": 4500}
+  },
+  {
+    "id": "films",
+    "nom": "Films & séries",
+    "court": "CINÉ",
+    "categorie": "travail",
+    "description": "Ambiance cinéma le soir, sans bruit de ventilation.",
+    "pourquoi": [
+      "Son 7.1 et égaliseur Films pour les explosions et les dialogues.",
+      "Lampe en lumière bougie à 25 % pour ne pas fatiguer les yeux.",
+      "PC silencieux : tu n'entends que le film."
+    ],
+    "couverture": ["#ea580c", "#1c0a03"],
+    "couleur": "#ea580c",
+    "pc": {"mode": "silence"},
+    "souris": {"dpi": 1600, "sens": 1, "poll": "1000", "angle": true, "motion": true},
+    "clavier": {"actuation": 2, "rapid": false, "sens": 0.3, "snap": false, "effet": "breath", "win": false},
+    "casque": {"preset": "Films", "surround": true, "nr": "off"},
+    "lampe": {"on": true, "bright": 25, "k": 2700}
+  },
+  {
+    "id": "devoirs",
+    "nom": "Devoirs & révisions",
+    "court": "COURS",
+    "categorie": "travail",
+    "description": "Rester concentré sur un texte ou un tableau.",
+    "pourquoi": [
+      "Mode Silencieux : rien ne distrait.",
+      "Éclairage du clavier fixe et blanc, facile à lire le soir.",
+      "Lampe neutre à 60 % pour ne pas travailler dans le noir."
+    ],
+    "couverture": ["#0284c7", "#03202f"],
+    "couleur": "#ffffff",
+    "pc": {"mode": "silence"},
+    "souris": {"dpi": 1600, "sens": 1, "poll": "1000", "angle": true, "motion": true},
+    "clavier": {"actuation": 2, "rapid": false, "sens": 0.3, "snap": false, "effet": "static", "win": false},
+    "casque": {"preset": "Plat", "surround": false, "nr": "fort"},
+    "lampe": {"on": true, "bright": 60, "k": 4500}
+  }
+]
