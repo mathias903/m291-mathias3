@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maquette chaleureuse · T1AS Control</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+@font-face { font-family: "Nunito Maquette"; src: url("polices/nunito.woff2") format("woff2"); font-weight: 200 1000; }
+
+body { font: 500 18px/1.6 "Nunito Maquette", sans-serif; background: #eaf4ef; color: #173a30; }
+header { display: flex; justify-content: space-between; align-items: center; max-width: 1120px; margin: 0 auto; padding: 24px; font-weight: 800; }
+main { max-width: 1120px; margin: 0 auto; padding: 16px 24px 64px; }
+h1 { font-size: 44px; font-weight: 900; line-height: 1.15; max-width: 14em; }
+h2 { font-size: 28px; font-weight: 900; }
+.intro { margin: 12px 0 28px; max-width: 34em; }
+.outils input { width: min(100%, 460px); height: 60px; padding: 0 26px; border: 2px solid #4b7d6c; border-radius: 30px; background: #ffffff; }
+.outils label { display: block; font-weight: 800; margin-bottom: 8px; }
+.filtres { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 36px; }
+.filtres button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: #ffffff; font-weight: 700; }
+.filtres .on { background: #1f6b54; color: #ffffff; }
+.liste { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.liste button { width: 100%; padding: 28px; text-align: left; border: 4px solid transparent; border-radius: 36px; background: #ffffff; }
+.liste i { display: grid; place-items: center; width: 84px; height: 84px; margin-bottom: 18px; border-radius: 50%; background: var(--p); font-style: normal; font-weight: 900; font-size: 24px; }
+.liste strong { display: block; font-size: 21px; font-weight: 900; }
+.liste span { color: #47675d; }
+.liste .on { border-color: #1f6b54; }
+aside { margin-top: 40px; padding: 40px; border-radius: 40px; background: #ffffff; }
+aside li { padding: 8px 0; }
+aside b { font-weight: 900; }
+.go { min-height: 64px; margin-top: 24px; padding: 0 36px; border: 0; border-radius: 32px; background: #1f6b54; color: #ffffff; font-weight: 800; }
+:focus-visible { outline: 4px solid #173a30; outline-offset: 4px; }
+@media (max-width: 800px) {
+  h1 { font-size: 32px; }
+  .liste { grid-template-columns: 1fr; gap: 16px; }
+  .liste button { display: grid; grid-template-columns: 72px 1fr; column-gap: 18px; padding: 18px; }
+  .liste i { grid-row: 1 / 3; width: 72px; height: 72px; margin: 0; font-size: 20px; }
+  aside { padding: 26px; }
+  .go { width: 100%; padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+<header><span>T1AS Control</span><span>Mes configs</span></header>
+<main>
+  <h1>Tu joues à quoi ce soir&nbsp;?</h1>
+  <p class="intro">Choisis ton jeu. On s'occupe de la souris, du clavier, du casque et du PC.</p>
+  <div class="outils"><label for="q">Chercher un jeu</label><input id="q" type="text"></div>
+  <div class="filtres" role="group" aria-label="Type de jeu">
+    <button type="button" class="on" aria-pressed="true">Toutes</button>
+    <button type="button" aria-pressed="false">FPS tactique</button>
+    <button type="button" aria-pressed="false">Battle royale</button>
+    <button type="button" aria-pressed="false">MOBA</button>
+    <button type="button" aria-pressed="false">Aventure</button>
+    <button type="button" aria-pressed="false">Travail</button>
+  </div>
+  <ul class="liste">
+      <li><button type="button" style="--p: #ffd9c2" aria-pressed="false"><i aria-hidden="true">CS2</i><strong>Counter-Strike 2</strong><span>FPS tactique</span></button></li>
+      <li><button type="button" style="--p: #ffc9cf" class="on" aria-pressed="true"><i aria-hidden="true">VAL</i><strong>Valorant</strong><span>FPS tactique</span></button></li>
+      <li><button type="button" style="--p: #dcd3fb" aria-pressed="false"><i aria-hidden="true">FN</i><strong>Fortnite</strong><span>Battle royale</span></button></li>
+      <li><button type="button" style="--p: #f6e3a1" aria-pressed="false"><i aria-hidden="true">LoL</i><strong>League of Legends</strong><span>MOBA</span></button></li>
+      <li><button type="button" style="--p: #c5dcff" aria-pressed="false"><i aria-hidden="true">RL</i><strong>Rocket League</strong><span>Sport &amp; course</span></button></li>
+      <li><button type="button" style="--p: #c9ecc9" aria-pressed="false"><i aria-hidden="true">MC</i><strong>Minecraft</strong><span>Aventure</span></button></li>
+  </ul>
+  <aside aria-label="Config choisie">
+    <h2>On prépare Valorant</h2>
+    <ul>
+      <li><b>Ta souris</b> passe à 800 DPI, pour viser sans trembler.</li>
+      <li><b>Ton clavier</b> réagit plus vite, pour t'arrêter net avant de tirer.</li>
+      <li><b>Ton casque</b> fait ressortir les bruits de pas.</li>
+      <li><b>Ton PC</b> utilise toute sa puissance.</li>
+    </ul>
+    <button type="button" class="go">Appliquer à mes appareils</button>
+  </aside>
+</main>
+</body>
+</html>

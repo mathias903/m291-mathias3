@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maquette sobre · T1AS Control</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+@font-face { font-family: "Plex"; src: url("polices/plex-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("polices/plex-600.woff2") format("woff2"); font-weight: 600; }
+
+body { font: 400 16px/1.5 "Plex", sans-serif; background: #ffffff; color: #1b2330; }
+header { display: flex; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid #1b2330; }
+header b { font-weight: 600; }
+main { display: grid; grid-template-columns: 1fr 340px; max-width: 1120px; margin: 0 auto; padding: 32px 24px; gap: 48px; }
+h1 { font-size: 28px; font-weight: 600; }
+h2 { font-size: 20px; font-weight: 600; }
+.outils { margin: 20px 0 8px; }
+.outils label { display: block; font-weight: 600; margin-bottom: 4px; }
+.outils input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #6b7686; border-radius: 2px; }
+.filtres { display: flex; flex-wrap: wrap; gap: 0 20px; border-bottom: 1px solid #c9d0da; }
+.filtres button { min-height: 44px; border: 0; background: none; color: #566173; }
+.filtres .on { color: #1a56d6; font-weight: 600; box-shadow: inset 0 -2px #1a56d6; }
+.liste button { display: grid; grid-template-columns: 2fr 1.3fr 1fr 1fr; gap: 12px; width: 100%; padding: 12px 8px; text-align: left; border: 0; border-bottom: 1px solid #dfe4ea; background: none; }
+.liste strong { font-weight: 600; }
+.liste span { color: #566173; }
+.liste .on { background: #eef3fd; box-shadow: inset 3px 0 #1a56d6; }
+aside { border-top: 3px solid #1a56d6; padding-top: 16px; }
+aside p { margin: 8px 0 16px; color: #566173; }
+dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid #dfe4ea; }
+dt { color: #566173; }
+dd { text-align: right; }
+.go { width: 100%; min-height: 48px; margin-top: 16px; border: 0; border-radius: 2px; background: #1a56d6; color: #ffffff; font-weight: 600; }
+:focus-visible { outline: 3px solid #1b2330; outline-offset: 2px; }
+@media (max-width: 800px) {
+  main { grid-template-columns: 1fr; padding: 20px 16px; gap: 28px; }
+  .liste button { grid-template-columns: 1fr auto; gap: 0 12px; }
+  .liste span:nth-of-type(3) { display: none; }
+  .liste span:nth-of-type(1) { grid-row: 2; }
+  .liste span:nth-of-type(2) { grid-row: 1; grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<header><b>T1AS Control</b><span>Configs</span></header>
+<main>
+  <section>
+    <h1>Configs de jeu</h1>
+    <div class="outils"><label for="q">Chercher un jeu</label><input id="q" type="text"></div>
+    <div class="filtres" role="group" aria-label="Type de jeu">
+    <button type="button" class="on" aria-pressed="true">Toutes</button>
+    <button type="button" aria-pressed="false">FPS tactique</button>
+    <button type="button" aria-pressed="false">Battle royale</button>
+    <button type="button" aria-pressed="false">MOBA</button>
+    <button type="button" aria-pressed="false">Aventure</button>
+    <button type="button" aria-pressed="false">Travail</button>
+    </div>
+    <ul class="liste">
+      <li><button type="button" aria-pressed="false"><strong>Counter-Strike 2</strong><span>FPS tactique</span><span>400 DPI</span><span>Turbo</span></button></li>
+      <li><button type="button" class="on" aria-pressed="true"><strong>Valorant</strong><span>FPS tactique</span><span>800 DPI</span><span>Turbo</span></button></li>
+      <li><button type="button" aria-pressed="false"><strong>Fortnite</strong><span>Battle royale</span><span>800 DPI</span><span>Performance</span></button></li>
+      <li><button type="button" aria-pressed="false"><strong>League of Legends</strong><span>MOBA</span><span>1600 DPI</span><span>Performance</span></button></li>
+      <li><button type="button" aria-pressed="false"><strong>Rocket League</strong><span>Sport &amp; course</span><span>1600 DPI</span><span>Performance</span></button></li>
+      <li><button type="button" aria-pressed="false"><strong>Minecraft</strong><span>Aventure</span><span>1200 DPI</span><span>Équilibré</span></button></li>
+    </ul>
+  </section>
+  <aside aria-label="Config choisie">
+    <h2>Valorant</h2>
+    <p>Réglages pour les duels rapides.</p>
+    <dl>
+      <div><dt>PC Vortex</dt><dd>Mode Turbo</dd></div>
+      <div><dt>Souris Glide Pro</dt><dd>800 DPI, 8000 Hz</dd></div>
+      <div><dt>Clavier Strike 60</dt><dd>Activation 0,3 mm</dd></div>
+      <div><dt>Casque Aura</dt><dd>Égaliseur FPS, stéréo</dd></div>
+    </dl>
+    <button type="button" class="go">Appliquer à mes appareils</button>
+  </aside>
+</main>
+</body>
+</html>
