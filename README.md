@@ -1,78 +1,89 @@
-# T1AS — votre prestataire informatique au service des PME
+# T1AS Control
 
-Pour les patrons et responsables de PME de la région de La Tour-de-Peilz qui veulent trouver vite la bonne prestation informatique, avec son prix, son délai et si elle peut se faire à distance.
+Pour les joueurs comme Noah, 17 ans, qui changent souvent de jeu : une config par jeu règle le PC, la souris, le clavier et le casque en une fois.
 
-Site : https://mathiaswicht.ch/m291-mathias3/t1as-accessibilite-s08/
+Site : https://mathiaswicht.ch/m291-mathias3/
 
-Catalogue des prestations : https://mathiaswicht.ch/m291-mathias3/t1as-accessibilite-s08/prestations.html
-
-Le site est dans le dossier `t1as-accessibilite-s08/`. Son journal de bord est dans `t1as-accessibilite-s08/JOURNAL-DE-BORD.md`, et le détail de l'accessibilité (semaine 8) dans `t1as-accessibilite-s08/README.md`.
-
----
-
-## M291 — Mathias
-
-Je suis un élève de troisième année de médiamatique au CPNV (SM-C3A).
-
-- Je suis assez créatif et j'aime bien construire mon site avec des niveaux différents
-- Je voudrais améliorer mes prompts pour que l'IA soit plus performante
-- Me perfectionner dans le codage
-
-GitHub : mathias903
-
-Les fiches ajoutées par le formulaire restent affichées jusqu'au rechargement de la page : il n'y a pas de serveur pour les enregistrer.
-
-## Micro-interactions (site T1AS)
-
-- Les boutons changent de couleur en douceur et montrent un halo bleu clair au survol. Ils disent : « ceci se clique, je vous ai entendu ».
-- Les cartes des services et des prestations apparaissent en fondu, au chargement et à chaque recherche. Elles disent : « la liste a changé ».
-- La zone `#erreurs` du formulaire des prestations apparaît en fondu. Elle dit : « regardez ici : il y a quelque chose à corriger ».
-- J'ai retiré le mouvement des cartes de services au survol : la carte ne se clique pas, seul son lien « En savoir plus » se clique.
-
-## Sources des icônes (site T1AS)
-
-- `t1as-accessibilite-s08/icones/fermer.svg` : icône « x » de Lucide (lucide.dev), licence ISC, couleur adaptée au site
-- `t1as-accessibilite-s08/icones/plus.svg` : icône « plus » de Lucide (lucide.dev), licence ISC, couleur adaptée au site
-
-
-## État du projet (semaine 14)
-
-| Ligne de la grille | Où j'en suis | Ce qui manque | Semaine prévue |
-| --- | --- | --- | --- |
-| Recevabilité : Pages en navigation privée | fait | — | — |
-| Recevabilité : data.json chargé par fetch | fait | — | — |
-| Recevabilité : HTML, CSS, JS seuls | fait | la police Inter vient encore de Google Fonts : à télécharger dans le dossier du site | 15 |
-| 1. Pages, data.json (30 fiches), fetch | fait | — | — |
-| 2. Recherche ou filtre, formulaire #erreurs | fait | — | — |
-| 3. 3 micro-interactions, responsive, SVG | fait | — | — |
-| 4. Commits réguliers et parlants | fait | — | — |
-| 5. README et journal IA | fait | — | — |
+Projet de Mathias, SM-C3A, CPNV, module ICT 291. Les appareils et les mesures sont simulés dans le navigateur. La recherche UX est dans [UX.md](UX.md), les tests dans [TESTS.md](TESTS.md).
 
 ## Écarts avec la maquette
 
-- **Maquette :** l'accueil montrait les 4 services, sans page de prix. **Code :** une page « Prestations » avec 30 prestations, leur prix et leur délai, chargées depuis `data.json`. **Pourquoi :** un patron de PME veut savoir combien coûte une prestation précise avant d'appeler ; 4 cartes ne suffisaient pas pour une vraie recherche.
-- **Maquette :** les cartes de services montaient au survol de la souris. **Code :** elles ne bougent plus. **Pourquoi :** la carte ne se clique pas, seul le lien « En savoir plus » se clique ; le mouvement promettait un clic qui n'existait pas (semaine 13).
-- **Maquette :** pas de filtre. **Code :** un bouton « Faisable à distance » au-dessus du catalogue. **Pourquoi :** beaucoup de PME veulent une solution sans attendre qu'un technicien se déplace.
+La maquette de départ est la version sombre du site T1AS pour les PME (6 octobre 2026). Le projet est ensuite devenu une application de réglage.
+
+- **Écran d'accueil.** Maquette : un grand titre, des chiffres clés et les 4 services pour les PME. Code : une carte par appareil connecté, avec son état. Pourquoi : on ouvre une application pour régler son matériel, pas pour lire une présentation.
+- **Navigation.** Maquette : un menu « Services, Équipe, Méthode, Contact ». Code : un menu « Mes appareils, Configs de jeu, Nouveautés, Profils PC, Paramètres », et des onglets dans chaque appareil. Pourquoi : chaque appareil a plusieurs pages de réglages.
+- **Configs de jeu.** Maquette : cet écran n'existait pas. Code : 24 cartes, une recherche, un filtre et un formulaire. Pourquoi : c'est la tâche principale de Noah.
+
+## Ce que j'ai ajouté
+
+### 1. « Pourquoi ces réglages »
+- **Ce que c'est :** trois phrases simples qui expliquent les réglages de chaque config.
+- **Pourquoi pour Noah :** il copie des réglages vus en vidéo sans savoir à quoi ils servent.
+- **Où le voir :** Configs de jeu, cliquer sur une carte, les trois lignes sous la description.
+
+### 2. « Ce qui va changer », appareil par appareil
+- **Ce que c'est :** la liste de tout ce que la config va modifier, avec une case à cocher par appareil.
+- **Pourquoi pour Noah :** il voit d'avance ce qui change et peut garder son casque comme il est.
+- **Où le voir :** Configs de jeu, dans le détail d'une config, au-dessus du bouton « Appliquer à mes appareils ».
+
+### Alternative écartée
+Une boutique complète, avec un configurateur de PC, était la version précédente du projet. Elle a été écartée parce que Noah a déjà son matériel : il veut le régler, pas en acheter. Il en reste l'onglet « Nouveautés ».
+
+## Micro-interactions
+
+- Quand on applique une config, chaque ligne montre un rond qui tourne puis une coche verte. Il dit : « cet appareil a reçu ses réglages ».
+- Les cartes apparaissent en fondu à chaque recherche ou filtre. Il dit : « la liste a changé ».
+- Le message d'erreur du formulaire glisse dans la zone `#erreurs`. Il dit : « regarde ici, il y a quelque chose à corriger ».
+
+Ces mouvements sont coupés si la personne a choisi de réduire les animations.
+
+## Sources des icônes
+
+- `icones/loupe.svg` et `icones/effacer.svg` : icônes « search » et « x » de Lucide (lucide.dev), licence ISC, couleur adaptée au site
+- Les autres icônes, écrites dans `js/ui.js` : Lucide (lucide.dev), licence ISC
+- `assets/logo-t1as-web.png` et `assets/favicon.png` : logo T1AS, création personnelle
+- Dessins du PC, du clavier, de la souris, du casque et des produits (`js/visuels.js`, `js/visuels-produits.js`) : SVG faits pour ce projet avec l'aide de Claude
+- `polices/inter.woff2` : police Inter (rsms.me/inter), licence SIL Open Font 1.1, copie dans `polices/LICENCE-INTER.txt`
 
 ## Journal IA
 
-### 1. Le catalogue des 30 prestations (semaine 10)
+### 1. De la boutique à l'application
+- **Outil et date :** Claude, 1er décembre 2026
+- **Ce que j'ai demandé :** pas de boutique, juste un configurateur comme iCUE.
+- **Ce que l'IA a rendu de faux ou d'inutile :** une boutique de matériel gaming, alors que je voulais une application de réglage.
+- **Ce que j'ai corrigé à la main :**
 
-- **Outil et date :** Claude, 17 novembre 2026
-- **Ce que j'ai demandé :** mettre à jour mon site T1AS et faire les exercices « dans votre projet » ; pour `data.json`, 30 fiches de prestations crédibles pour une PME de Suisse romande, avec les étiquettes `nom`, `service`, `description`, `aDistance`, `prix`, `unite`, `delai`.
-- **Ce que l'IA a rendu de faux ou d'inutile :** une prestation à 0 franc (la portabilité des numéros) s'affichait « Inclus » sans dire avec quoi.
-- **Ce que j'ai corrigé à la main :** la fonction `ecrirePrix` dans `prestations.js` affiche maintenant « Inclus avec la téléphonie IP », et « Prix sur demande » pour une prestation ajoutée par le formulaire.
+### 2. Les configs de jeu
+- **Outil et date :** Claude, 1er décembre 2026
+- **Ce que j'ai demandé :** une application pour plusieurs appareils (PC, clavier, souris, casque, lampe), avec un onglet de configs pour CS2, Valorant, WoW, LoL et le travail.
+- **Ce que l'IA a rendu de faux ou d'inutile :** la config Counter-Strike 2 activait Snap Tap, une fonction interdite sur les serveurs officiels du jeu.
+- **Ce que j'ai corrigé à la main :**
 
-### 2. La recherche et le formulaire (semaine 12)
+### 3. La mise en conformité avec le cahier des charges
+- **Outil et date :** Claude, 15 décembre 2026
+- **Ce que j'ai demandé :** mettre T1AS Control sur GitHub et respecter tout le dossier d'évaluation.
+- **Ce que l'IA a fait :** `data.json` avec 24 configs et `fetch`, la zone `#erreurs`, les icônes SVG, le texte à 16 px, et une première version de `UX.md`, `TESTS.md` et du dossier `design/`.
+- **Ce que l'IA a rendu de faux ou d'inutile :**
+- **Ce que j'ai corrigé à la main :**
 
-- **Outil et date :** Claude, 17 novembre 2026
-- **Ce que j'ai demandé :** la recherche de l'exercice 1 sur `nom` et `service`, un bouton « Faisable à distance » sur `aDistance`, et le formulaire de l'exercice 2 avec deux règles et la zone `#erreurs`.
-- **Ce que l'IA a rendu de faux ou d'inutile :** l'étiquette du service prenait toute la largeur de la carte, comme une barre.
-- **Ce que j'ai corrigé à la main :** `align-self: flex-start` sur `.prestation-card .service-tag` dans `css/style.css`.
+## État du projet
 
-### 3. Les micro-interactions (semaine 13)
+Mis à jour le 15 décembre 2026.
 
-- **Outil et date :** Claude, 17 novembre 2026
-- **Ce que j'ai demandé :** trois micro-interactions en CSS seul, avec un bloc `prefers-reduced-motion` qui les coupe.
-- **Ce que l'IA a rendu de faux ou d'inutile :** rien de faux dans les trois règles ; mais en faisant le test « enlevez le mouvement », j'ai vu que mes cartes de services de l'accueil montaient au survol alors qu'elles ne se cliquent pas.
-- **Ce que j'ai corrigé à la main :** la règle `.service-card:hover` est retirée de `css/style.css`.
+| Ligne de la grille | Où j'en suis | Ce qui manque |
+| --- | --- | --- |
+| 1. Site en ligne, data.json, fetch | 24 fiches chargées par `fetch` | publier sur mediamatique.ch |
+| 2. Recherche, filtre, formulaire | fait | |
+| 3. Micro-interactions, responsive, SVG | fait | |
+| 4. Commits | en cours | au moins un commit par semaine jusqu'au rendu |
+| 5. README et journal IA | en cours | mes corrections à la main |
+| 6. Tests | plan de test écrit | test croisé, deux corrections, nouveau test |
+| 7. UX.md | parties 1, 2, 3 et 5 | partie 4, après le test croisé |
+| 8. Créativité | deux éléments et une alternative écartée | |
+| 9. Rendu professionnel | en cours | repasser les 8 contrôles sur le site publié |
+| 10. HTML, CSS, JavaScript seuls | fait | |
+| 11. Release | pas commencé | à la dernière séance |
+
+## Autres dossiers du dépôt
+
+`t1as-accessibilite-s08/` est l'ancien site T1AS pour les PME. Les dossiers `e1-…`, `s10-…` et `s13-…` sont des exercices du module.
