@@ -2,7 +2,7 @@
 
 ## 1. Mon plan de test
 
-Premier passage le 15 décembre 2026, sur une copie locale du site, par un script dans Chromium (Playwright, lancé par Claude). À refaire à la main sur l'adresse mediamatique.ch, en navigation privée.
+Premier passage le 15 décembre 2026, sur une copie locale du site, par un script dans Chromium (Playwright, voir le journal IA du README). À refaire à la main sur l'adresse mediamatique.ch, en navigation privée.
 
 | N° | Ce qu'on teste | Étapes | Résultat attendu | Résultat obtenu | OK ? |
 | --- | --- | --- | --- | --- | --- |

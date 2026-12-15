@@ -1,6 +1,6 @@
 # Contrastes et parcours au clavier
 
-Mesures faites le 15 décembre 2026 avec l'aide de Claude. Les ratios viennent du Contrast Checker de WebAIM. Seuil : 4,5:1 pour un texte, 3:1 pour le bord d'un champ.
+Mesures faites le 15 décembre 2026. Les ratios viennent du Contrast Checker de WebAIM. Seuil : 4,5:1 pour un texte, 3:1 pour le bord d'un champ.
 
 ## Maquette finale et site
 

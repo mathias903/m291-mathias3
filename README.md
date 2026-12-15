@@ -50,7 +50,7 @@ Ces mouvements sont coupés si la personne a choisi de réduire les animations.
 - `icones/loupe.svg` et `icones/effacer.svg` : icônes « search » et « x » de Lucide (lucide.dev), licence ISC, couleur adaptée au site
 - Les autres icônes, écrites dans `js/ui.js` : Lucide (lucide.dev), licence ISC
 - `assets/logo-t1as-web.png` et `assets/favicon.png` : logo T1AS, création personnelle
-- Dessins du PC, du clavier, de la souris, du casque et des produits (`js/visuels.js`, `js/visuels-produits.js`) : SVG faits pour ce projet avec l'aide de Claude
+- Dessins du PC, du clavier, de la souris, du casque et des produits (`js/visuels.js`, `js/visuels-produits.js`) : SVG faits pour ce projet (voir le journal IA)
 - Polices des maquettes, dans `design/maquettes/polices/` : IBM Plex Sans, Nunito et Barlow Condensed, licence SIL Open Font 1.1
 - `polices/inter.woff2` : police Inter (rsms.me/inter), licence SIL Open Font 1.1, copie dans `polices/LICENCE-INTER.txt`
 
@@ -71,7 +71,7 @@ Ces mouvements sont coupés si la personne a choisi de réduire les animations.
 ### 3. La mise en conformité avec le cahier des charges
 - **Outil et date :** Claude, 15 décembre 2026
 - **Ce que j'ai demandé :** mettre T1AS Control sur GitHub et respecter tout le dossier d'évaluation.
-- **Ce que l'IA a fait :** `data.json` avec 24 configs et `fetch`, la zone `#erreurs`, les icônes SVG, le texte à 16 px, et une première version de `UX.md`, `TESTS.md` et du dossier `design/`.
+- **Ce que l'IA a fait :** `data.json` avec 24 configs et `fetch`, la zone `#erreurs`, les icônes SVG, le texte à 16 px, les mesures de contraste, les dessins SVG, les tests lancés par script, et une première version de `UX.md`, `TESTS.md` et du dossier `design/`.
 - **Ce que l'IA a rendu de faux ou d'inutile :** après sa modification, l'éclairage ne changeait plus quand on appliquait une config.
 - **Ce que j'ai corrigé à la main :**
 
