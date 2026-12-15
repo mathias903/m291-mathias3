@@ -14,7 +14,7 @@ Notes du test croisé fait avec Sam, rapportées après le test. Les cases vides
 | Lecture du détail | Il a un peu de peine avec les réglages proposés pour chaque jeu | |
 | Application | | |
 
-- **Réussite :** réussie / réussie avec aide / abandonnée
+- **Réussite :** réussie, en 1 minute 15
 - **Ce qu'il en a dit :** il aime les couleurs et le côté très interactif
 - **Le fait le plus important :** il est allé aux Nouveautés avant les configs de jeu
 - **Le seul changement que j'en tire :** mettre la config de jeu en premier et en grand sur l'accueil ([avant](iteration/avant.png), [après](iteration/apres.png))

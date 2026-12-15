@@ -22,7 +22,7 @@ Premier passage le 15 décembre 2026, sur une copie locale du site, par un scrip
   - Il est allé voir les Nouveautés en premier, avant les configs de jeu.
   - Il a eu un peu de peine avec les réglages proposés pour chaque jeu.
   - Il a aimé les couleurs et le côté très interactif.
-- **Réussite :** réussie / réussie avec aide / abandonnée, et en combien de minutes
+- **Réussite :** réussie, en 1 minute 15. Il a bien compris le fonctionnement.
 
 ## 3. Ce que j'ai corrigé
 
