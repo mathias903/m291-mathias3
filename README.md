@@ -60,26 +60,26 @@ Ces mouvements sont coupés si la personne a choisi de réduire les animations.
 - **Outil et date :** Claude, 1er décembre 2026
 - **Ce que j'ai demandé :** pas de boutique, juste un configurateur comme iCUE.
 - **Ce que l'IA a rendu de faux ou d'inutile :** une boutique de matériel gaming, alors que je voulais une application de réglage.
-- **Ce que j'ai corrigé à la main :**
+- **Ce que j'ai corrigé à la main :** rien dans le code. J'ai redemandé à l'IA une application de réglage à la place de la boutique.
 
 ### 2. Les configs de jeu
 - **Outil et date :** Claude, 1er décembre 2026
 - **Ce que j'ai demandé :** une application pour plusieurs appareils (PC, clavier, souris, casque, lampe), avec un onglet de configs pour CS2, Valorant, WoW, LoL et le travail.
-- **Ce que l'IA a rendu de faux ou d'inutile :** la config Counter-Strike 2 activait Snap Tap, une fonction interdite sur les serveurs officiels du jeu.
-- **Ce que j'ai corrigé à la main :**
+- **Ce que l'IA a rendu de faux ou d'inutile :** la config Counter-Strike 2 activait Snap Tap, une fonction interdite sur les serveurs officiels du jeu. Des phrases utilisaient aussi des mots que Noah ne connaît pas.
+- **Ce que j'ai corrigé à la main :** deux phrases de `data.json`, trop techniques pour Noah. Counter-Strike 2 : « Précision maximale pour tenir les angles et faire des one-taps. » est devenu « Des réglages précis et adaptés aux personnes visant la précision maximale. » Valorant : « Réglages compétitifs pour les duels et les peeks rapides. » est devenu « Pour toujours gagner ses duels. »
 
 ### 3. La mise en conformité avec le cahier des charges
 - **Outil et date :** Claude, 15 décembre 2026
 - **Ce que j'ai demandé :** mettre T1AS Control sur GitHub et respecter tout le dossier d'évaluation.
 - **Ce que l'IA a fait :** `data.json` avec 24 configs et `fetch`, la zone `#erreurs`, les icônes SVG, le texte à 16 px, les mesures de contraste, les dessins SVG, les tests lancés par script, et une première version de `UX.md`, `TESTS.md` et du dossier `design/`.
 - **Ce que l'IA a rendu de faux ou d'inutile :** après sa modification, l'éclairage ne changeait plus quand on appliquait une config.
-- **Ce que j'ai corrigé à la main :**
+- **Ce que j'ai corrigé à la main :** rien à la main, l'éclairage a été corrigé par l'IA (voir `TESTS.md`, partie 3).
 
 ### 4. Les trois maquettes
 - **Outil et date :** Claude, 15 décembre 2026
 - **Ce que j'ai demandé :** un dossier design avec les maquettes du site.
 - **Ce que l'IA a rendu de faux ou d'inutile :** la maquette audacieuse avait deux textes sous le seuil de contraste (4,37:1 et 3,35:1).
-- **Ce que j'ai corrigé à la main :**
+- **Ce que j'ai corrigé à la main :** rien à la main, les deux contrastes ont été corrigés par l'IA dans la maquette finale.
 
 ## État du projet
 
@@ -91,7 +91,7 @@ Mis à jour le 15 décembre 2026.
 | 2. Recherche, filtre, formulaire | fait | |
 | 3. Micro-interactions, responsive, SVG | fait | |
 | 4. Commits | en cours, avec un trou entre le 24 novembre et le 15 décembre (voir le journal de travail) | au moins un commit par semaine jusqu'au rendu |
-| 5. README et journal IA | en cours | mes corrections à la main |
+| 5. README et journal IA | fait, avec une correction à la main | d'autres corrections à la main |
 | 6. Tests | plan, test de Sam, corrections et nouveau test | refaire les 6 cas à la main sur le site publié |
 | 7. UX.md | les cinq parties | |
 | 8. Créativité | trois éléments et une alternative écartée | |
