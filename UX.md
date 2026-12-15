@@ -15,7 +15,7 @@
 | Détail d'une config | Trois raisons, la liste de ce qui change sur chaque appareil, le bouton « Appliquer à mes appareils » | Des cases à cocher en plus, pour garder le réglage d'un appareil | Page « Configs de jeu », panneau de droite (sous les cartes sur téléphone) |
 | Créer ma config | Un nom et un usage, puis les réglages du moment sont enregistrés | aucune | Page « Configs de jeu », sous les cartes |
 
-Liens utiles : [design/brief.md](design/brief.md) · [design/contrastes.md](design/contrastes.md)
+Liens utiles : [design/brief.md](design/brief.md) · [design/maquette-finale.html](design/maquette-finale.html) · [design/choix.md](design/choix.md)
 
 ## 3. Les cinq critères
 
@@ -25,7 +25,7 @@ Liens utiles : [design/brief.md](design/brief.md) · [design/contrastes.md](desi
 | Navigation | Le titre de la page et l'onglet du navigateur disent où on est. Sur un appareil, l'onglet ouvert est marqué et le bouton « Mes appareils » ramène à l'accueil | Cliquer sur la souris « T1AS Glide Pro » depuis l'accueil |
 | Retour visuel | Après « Appliquer à mes appareils », chaque ligne tourne puis reçoit une coche, et un message confirme. Une erreur s'écrit dans `#erreurs`. « Chargement des configs… » s'affiche pendant le chargement | Configs de jeu |
 | Cohérence | Le même bouton bleu pour l'action principale et les mêmes filtres arrondis | Comparer « Configs de jeu » et « Nouveautés » |
-| Accessibilité visuelle | Texte courant 16,26:1, texte secondaire 7,99:1, texte des boutons 6,28:1. La config active a une étiquette écrite « Active » avec une coche, pas seulement une couleur. Les erreurs commencent par le mot « Erreur » | [design/contrastes.md](design/contrastes.md), puis Configs de jeu |
+| Accessibilité visuelle | Texte courant 16,2:1, texte secondaire 7,98:1, texte des boutons 6,27:1 (WebAIM). La config active a une étiquette écrite « Active » avec une coche, pas seulement une couleur. Les erreurs commencent par le mot « Erreur » | [design/contrastes.md](design/contrastes.md), puis Configs de jeu |
 
 ## 4. Ce que le test a changé
 

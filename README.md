@@ -2,17 +2,20 @@
 
 Pour les joueurs comme Noah, 17 ans, qui changent souvent de jeu : une config par jeu règle le PC, la souris, le clavier et le casque en une fois.
 
-Site : https://mathiaswicht.ch/m291-mathias3/
+Site : https://mwicht.eleves.mediamatique.ch/t1as-control/
 
 Projet de Mathias, SM-C3A, CPNV, module ICT 291. Les appareils et les mesures sont simulés dans le navigateur. La recherche UX est dans [UX.md](UX.md), les tests dans [TESTS.md](TESTS.md).
 
+Dossier design : [design/](design/) avec le [pitch](design/pitch.md), le [persona](design/persona.md), le [user flow](design/user-flow.md), le [brief](design/brief.md), les [wireframes](design/wireframes/), les [trois maquettes et le choix](design/choix.md), les [contrastes](design/contrastes.md) et la [maquette finale](design/maquette-finale.html).
+
 ## Écarts avec la maquette
 
-La maquette de départ est la version sombre du site T1AS pour les PME (6 octobre 2026). Le projet est ensuite devenu une application de réglage.
+Maquette de référence : [design/maquette-finale.html](design/maquette-finale.html), l'écran « Configs de jeu ». Elle a été faite après la première version de l'application.
 
-- **Écran d'accueil.** Maquette : un grand titre, des chiffres clés et les 4 services pour les PME. Code : une carte par appareil connecté, avec son état. Pourquoi : on ouvre une application pour régler son matériel, pas pour lire une présentation.
-- **Navigation.** Maquette : un menu « Services, Équipe, Méthode, Contact ». Code : un menu « Mes appareils, Configs de jeu, Nouveautés, Profils PC, Paramètres », et des onglets dans chaque appareil. Pourquoi : chaque appareil a plusieurs pages de réglages.
-- **Configs de jeu.** Maquette : cet écran n'existait pas. Code : 24 cartes, une recherche, un filtre et un formulaire. Pourquoi : c'est la tâche principale de Noah.
+- **Configs de jeu, en haut.** Maquette : la recherche est au-dessus des filtres. Code : les filtres viennent d'abord, avec le nombre de configs dans chacun. Pourquoi : avec 24 jeux, le nombre aide à choisir un filtre.
+- **Configs de jeu, les cartes.** Maquette : 6 cartes, les réglages sur une ligne. Code : 24 cartes, chaque réglage dans une étiquette. Pourquoi : les étiquettes se comparent plus vite d'une carte à l'autre.
+- **Détail d'une config.** Maquette : une simple liste des changements. Code : une case à cocher par appareil, une ligne pour l'éclairage et la couleur du jeu en haut. Pourquoi : Noah peut garder le réglage d'un appareil.
+- **Créer ma config.** Maquette : seulement dans les wireframes. Code : un formulaire sous les cartes.
 
 ## Ce que j'ai ajouté
 
@@ -43,6 +46,7 @@ Ces mouvements sont coupés si la personne a choisi de réduire les animations.
 - Les autres icônes, écrites dans `js/ui.js` : Lucide (lucide.dev), licence ISC
 - `assets/logo-t1as-web.png` et `assets/favicon.png` : logo T1AS, création personnelle
 - Dessins du PC, du clavier, de la souris, du casque et des produits (`js/visuels.js`, `js/visuels-produits.js`) : SVG faits pour ce projet avec l'aide de Claude
+- Polices des maquettes, dans `design/maquettes/polices/` : IBM Plex Sans, Nunito et Barlow Condensed, licence SIL Open Font 1.1
 - `polices/inter.woff2` : police Inter (rsms.me/inter), licence SIL Open Font 1.1, copie dans `polices/LICENCE-INTER.txt`
 
 ## Journal IA
@@ -64,6 +68,12 @@ Ces mouvements sont coupés si la personne a choisi de réduire les animations.
 - **Ce que j'ai demandé :** mettre T1AS Control sur GitHub et respecter tout le dossier d'évaluation.
 - **Ce que l'IA a fait :** `data.json` avec 24 configs et `fetch`, la zone `#erreurs`, les icônes SVG, le texte à 16 px, et une première version de `UX.md`, `TESTS.md` et du dossier `design/`.
 - **Ce que l'IA a rendu de faux ou d'inutile :**
+- **Ce que j'ai corrigé à la main :**
+
+### 4. Les trois maquettes
+- **Outil et date :** Claude, 15 décembre 2026
+- **Ce que j'ai demandé :** un dossier design avec les maquettes du site.
+- **Ce que l'IA a rendu de faux ou d'inutile :** la maquette audacieuse avait deux textes sous le seuil de contraste (4,37:1 et 3,35:1).
 - **Ce que j'ai corrigé à la main :**
 
 ## État du projet
