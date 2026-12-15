@@ -29,6 +29,11 @@ Maquette de référence : [design/maquette-finale.html](design/maquette-finale.h
 - **Pourquoi pour Noah :** il voit d'avance ce qui change et peut garder son casque comme il est.
 - **Où le voir :** Configs de jeu, dans le détail d'une config, au-dessus du bouton « Appliquer à mes appareils ».
 
+### 3. « C'est quoi ces mots ? »
+- **Ce que c'est :** une petite liste qui explique les mots techniques de la config ouverte, et seulement ceux-là.
+- **Pourquoi pour Noah :** il ne connaît pas DPI, Rapid Trigger ou Snap Tap. Pendant le test, Sam a aussi eu de la peine avec les réglages.
+- **Où le voir :** Configs de jeu, dans le détail d'une config, sous « Ce qui va changer ».
+
 ### Alternative écartée
 Une boutique complète, avec un configurateur de PC, était la version précédente du projet. Elle a été écartée parce que Noah a déjà son matériel : il veut le régler, pas en acheter. Il en reste l'onglet « Nouveautés ».
 
@@ -67,7 +72,7 @@ Ces mouvements sont coupés si la personne a choisi de réduire les animations.
 - **Outil et date :** Claude, 15 décembre 2026
 - **Ce que j'ai demandé :** mettre T1AS Control sur GitHub et respecter tout le dossier d'évaluation.
 - **Ce que l'IA a fait :** `data.json` avec 24 configs et `fetch`, la zone `#erreurs`, les icônes SVG, le texte à 16 px, et une première version de `UX.md`, `TESTS.md` et du dossier `design/`.
-- **Ce que l'IA a rendu de faux ou d'inutile :**
+- **Ce que l'IA a rendu de faux ou d'inutile :** après sa modification, l'éclairage ne changeait plus quand on appliquait une config.
 - **Ce que j'ai corrigé à la main :**
 
 ### 4. Les trois maquettes
@@ -82,14 +87,14 @@ Mis à jour le 15 décembre 2026.
 
 | Ligne de la grille | Où j'en suis | Ce qui manque |
 | --- | --- | --- |
-| 1. Site en ligne, data.json, fetch | 24 fiches chargées par `fetch` | publier sur mediamatique.ch |
+| 1. Site en ligne, data.json, fetch | en ligne, 24 fiches chargées par `fetch` | |
 | 2. Recherche, filtre, formulaire | fait | |
 | 3. Micro-interactions, responsive, SVG | fait | |
 | 4. Commits | en cours, avec un trou entre le 24 novembre et le 15 décembre (voir le journal de travail) | au moins un commit par semaine jusqu'au rendu |
 | 5. README et journal IA | en cours | mes corrections à la main |
-| 6. Tests | plan de test écrit | test croisé, deux corrections, nouveau test |
-| 7. UX.md | parties 1, 2, 3 et 5 | partie 4, après le test croisé |
-| 8. Créativité | deux éléments et une alternative écartée | |
+| 6. Tests | plan, test de Sam, corrections et nouveau test | refaire les 6 cas à la main sur le site publié |
+| 7. UX.md | les cinq parties | |
+| 8. Créativité | trois éléments et une alternative écartée | |
 | 9. Rendu professionnel | en cours | repasser les 8 contrôles sur le site publié |
 | 10. HTML, CSS, JavaScript seuls | fait | |
 | 11. Release | pas commencé | à la dernière séance |
