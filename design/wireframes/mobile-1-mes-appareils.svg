@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" font-family="Arial, sans-serif">
+<title>Mobile, écran 1 : mes appareils</title>
+<rect x="1" y="1" width="388" height="842" fill="#fff" stroke="#222" stroke-width="2"/>
+<rect x="16" y="16" width="40" height="40" fill="#fff" stroke="#555"/>
+<text x="36.0" y="41.0" font-size="14" text-anchor="middle" fill="#222">Menu</text>
+<text x="70" y="42" font-size="17" font-weight="700" fill="#222">T1AS Control</text>
+<rect x="334" y="16" width="40" height="40" fill="#fff" stroke="#555"/>
+<text x="354.0" y="41.0" font-size="14" text-anchor="middle" fill="#222">Régl.</text>
+<text x="16" y="100" font-size="24" font-weight="700" fill="#222">Mes appareils</text>
+<rect x="16" y="120" width="358" height="90" fill="#fff" stroke="#555"/>
+<text x="32" y="150" font-size="16" font-weight="700" fill="#222">Config active</text>
+<rect x="32" y="164" width="180" height="8" fill="#ccc"/>
+<rect x="32" y="182" width="117" height="8" fill="#ccc"/>
+<rect x="264" y="146" width="96" height="40" fill="#444" stroke="#555"/>
+<text x="312.0" y="171.0" font-size="14" text-anchor="middle" fill="#fff">Changer</text>
+<rect x="16" y="230" width="358" height="180" fill="#fff" stroke="#555"/>
+<text x="32" y="258" font-size="16" font-weight="700" fill="#222">PC</text>
+<rect x="105" y="272" width="180" height="76" fill="#eee" stroke="#777"/><path d="M105 272l180 76M285 272l-180 76" stroke="#aaa"/>
+<rect x="32" y="360" width="44" height="36" fill="#fff" stroke="#555"/>
+<text x="54.0" y="383.0" font-size="14" text-anchor="middle" fill="#222">…</text>
+<rect x="84" y="360" width="44" height="36" fill="#fff" stroke="#555"/>
+<text x="106.0" y="383.0" font-size="14" text-anchor="middle" fill="#222">…</text>
+<rect x="136" y="360" width="44" height="36" fill="#fff" stroke="#555"/>
+<text x="158.0" y="383.0" font-size="14" text-anchor="middle" fill="#222">…</text>
+<rect x="16" y="426" width="358" height="180" fill="#fff" stroke="#555"/>
+<text x="32" y="454" font-size="16" font-weight="700" fill="#222">Clavier</text>
+<rect x="105" y="468" width="180" height="76" fill="#eee" stroke="#777"/><path d="M105 468l180 76M285 468l-180 76" stroke="#aaa"/>
+<rect x="32" y="556" width="44" height="36" fill="#fff" stroke="#555"/>
+<text x="54.0" y="579.0" font-size="14" text-anchor="middle" fill="#222">…</text>
+<rect x="84" y="556" width="44" height="36" fill="#fff" stroke="#555"/>
+<text x="106.0" y="579.0" font-size="14" text-anchor="middle" fill="#222">…</text>
+<rect x="136" y="556" width="44" height="36" fill="#fff" stroke="#555"/>
+<text x="158.0" y="579.0" font-size="14" text-anchor="middle" fill="#222">…</text>
+<rect x="16" y="622" width="358" height="180" fill="#fff" stroke="#555"/>
+<text x="32" y="650" font-size="16" font-weight="700" fill="#222">Souris</text>
+<rect x="105" y="664" width="180" height="76" fill="#eee" stroke="#777"/><path d="M105 664l180 76M285 664l-180 76" stroke="#aaa"/>
+<rect x="32" y="752" width="44" height="36" fill="#fff" stroke="#555"/>
+<text x="54.0" y="775.0" font-size="14" text-anchor="middle" fill="#222">…</text>
+<rect x="84" y="752" width="44" height="36" fill="#fff" stroke="#555"/>
+<text x="106.0" y="775.0" font-size="14" text-anchor="middle" fill="#222">…</text>
+<rect x="136" y="752" width="44" height="36" fill="#fff" stroke="#555"/>
+<text x="158.0" y="775.0" font-size="14" text-anchor="middle" fill="#222">…</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" font-family="Arial, sans-serif">
+<title>Mobile, écran 3 : le détail d'une config</title>
+<rect x="1" y="1" width="388" height="842" fill="#fff" stroke="#222" stroke-width="2"/>
+<rect x="16" y="16" width="40" height="40" fill="#fff" stroke="#555"/>
+<text x="36.0" y="41.0" font-size="14" text-anchor="middle" fill="#222">Menu</text>
+<text x="70" y="42" font-size="17" font-weight="700" fill="#222">T1AS Control</text>
+<rect x="334" y="16" width="40" height="40" fill="#fff" stroke="#555"/>
+<text x="354.0" y="41.0" font-size="14" text-anchor="middle" fill="#222">Régl.</text>
+<rect x="16" y="76" width="358" height="120" fill="#eee" stroke="#777"/><path d="M16 76l358 120M374 76l-358 120" stroke="#aaa"/>
+<text x="16" y="230" font-size="24" font-weight="700" fill="#222">Nom du jeu</text>
+<rect x="16" y="246" width="340" height="8" fill="#ccc"/>
+<rect x="16" y="264" width="221" height="8" fill="#ccc"/>
+<text x="16" y="312" font-size="16" font-weight="700" fill="#222">Pourquoi ces réglages</text>
+<rect x="16" y="328" width="350" height="8" fill="#ccc"/>
+<rect x="16" y="346" width="350" height="8" fill="#ccc"/>
+<rect x="16" y="364" width="227" height="8" fill="#ccc"/>
+<text x="16" y="414" font-size="16" font-weight="700" fill="#222">Ce qui va changer</text>
+<rect x="16" y="430" width="358" height="54" fill="#fff" stroke="#555"/>
+<rect x="28" y="447" width="20" height="20" fill="#fff" stroke="#555"/>
+<text x="62" y="455" font-size="15" font-weight="700" fill="#222">PC</text>
+<rect x="62" y="465" width="117" height="8" fill="#ccc"/>
+<rect x="16" y="492" width="358" height="54" fill="#fff" stroke="#555"/>
+<rect x="28" y="509" width="20" height="20" fill="#fff" stroke="#555"/>
+<text x="62" y="517" font-size="15" font-weight="700" fill="#222">Souris</text>
+<rect x="62" y="527" width="117" height="8" fill="#ccc"/>
+<rect x="16" y="554" width="358" height="54" fill="#fff" stroke="#555"/>
+<rect x="28" y="571" width="20" height="20" fill="#fff" stroke="#555"/>
+<text x="62" y="579" font-size="15" font-weight="700" fill="#222">Clavier</text>
+<rect x="62" y="589" width="117" height="8" fill="#ccc"/>
+<rect x="16" y="616" width="358" height="54" fill="#fff" stroke="#555"/>
+<rect x="28" y="633" width="20" height="20" fill="#fff" stroke="#555"/>
+<text x="62" y="641" font-size="15" font-weight="700" fill="#222">Casque</text>
+<rect x="62" y="651" width="117" height="8" fill="#ccc"/>
+<rect x="16" y="678" width="358" height="54" fill="#fff" stroke="#555"/>
+<rect x="28" y="695" width="20" height="20" fill="#fff" stroke="#555"/>
+<text x="62" y="703" font-size="15" font-weight="700" fill="#222">Éclairage</text>
+<rect x="62" y="713" width="117" height="8" fill="#ccc"/>
+<rect x="16" y="756" width="358" height="56" fill="#444" stroke="#555"/>
+<text x="195.0" y="789.0" font-size="14" text-anchor="middle" fill="#fff">Appliquer à mes appareils</text>
+</svg>

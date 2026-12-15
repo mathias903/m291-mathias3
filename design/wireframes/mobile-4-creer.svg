@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" font-family="Arial, sans-serif">
+<title>Mobile, écran 4 : créer sa config</title>
+<rect x="1" y="1" width="388" height="842" fill="#fff" stroke="#222" stroke-width="2"/>
+<rect x="16" y="16" width="40" height="40" fill="#fff" stroke="#555"/>
+<text x="36.0" y="41.0" font-size="14" text-anchor="middle" fill="#222">Menu</text>
+<text x="70" y="42" font-size="17" font-weight="700" fill="#222">T1AS Control</text>
+<rect x="334" y="16" width="40" height="40" fill="#fff" stroke="#555"/>
+<text x="354.0" y="41.0" font-size="14" text-anchor="middle" fill="#222">Régl.</text>
+<text x="16" y="100" font-size="24" font-weight="700" fill="#222">Créer ma config</text>
+<rect x="16" y="116" width="340" height="8" fill="#ccc"/>
+<rect x="16" y="134" width="221" height="8" fill="#ccc"/>
+<text x="16" y="186" font-size="15" font-weight="700" fill="#222">Nom de la config</text>
+<rect x="16" y="196" width="358" height="48" fill="#fff" stroke="#555"/>
+<text x="16" y="280" font-size="15" font-weight="700" fill="#222">Pour quoi ?</text>
+<rect x="16" y="290" width="358" height="48" fill="#fff" stroke="#555"/>
+<text x="195.0" y="319.0" font-size="14" text-anchor="middle" fill="#222">Choisir…</text>
+<rect x="16" y="362" width="358" height="56" fill="#444" stroke="#555"/>
+<text x="195.0" y="395.0" font-size="14" text-anchor="middle" fill="#fff">Enregistrer mes réglages</text>
+<rect x="16" y="440" width="358" height="70" fill="#fff" stroke="#555"/>
+<text x="195.0" y="480.0" font-size="14" text-anchor="middle" fill="#222">Zone #erreurs : ce qu'il faut corriger</text>
+</svg>
