@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes appareils · T1AS Control</title>
+<meta name="description" content="T1AS Control, l'appli pour régler tous tes appareils T1AS : PC, clavier, souris, casque et lampe. Éclairage RGB, touches, DPI, égaliseur, profils de jeu.">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app-body">
+<a href="#contenu" class="skip-link">Aller au contenu principal</a>
+<div class="bg-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="topbar">
+  <div class="tb-left">
+    <button type="button" class="icon-btn" id="menu-btn" aria-expanded="false" aria-controls="drawer"><span data-icon="menu"></span><span class="sr-only">Menu</span></button>
+    <a href="#accueil" class="brand"><img src="assets/logo-t1as-web.png" alt="T1AS" width="94" height="24"><span>Control</span></a>
+  </div>
+  <div class="tb-center">
+    <label for="top-profil" class="tb-profil"><span>Profil</span></label>
+    <select id="top-profil" class="app-select pill"></select>
+  </div>
+  <div class="tb-right">
+    <span class="chip-status" id="game-chip"><span data-icon="play"></span><span id="game-chip-txt">Aucun jeu lancé</span></span>
+    <a href="#configs" class="tb-link"><span data-icon="gamepad"></span><span>Configs</span></a>
+    <a href="#nouveautes" class="tb-link"><span data-icon="sparkle"></span><span>Nouveautés</span><span class="cart-count" hidden>0</span></a>
+    <a href="#parametres" class="icon-btn" title="Paramètres"><span data-icon="settings"></span><span class="sr-only">Paramètres</span></a>
+  </div>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="Menu principal" hidden>
+  <a href="#accueil"><span data-icon="home"></span>Mes appareils</a>
+  <a href="#configs"><span data-icon="gamepad"></span>Configs de jeu</a>
+  <a href="#nouveautes"><span data-icon="sparkle"></span>Nouveautés<span class="drawer-new">4 nouveaux</span></a>
+  <a href="#profils"><span data-icon="profiles"></span>Profils PC</a>
+  <a href="#parametres"><span data-icon="settings"></span>Paramètres</a>
+  <p class="drawer-foot">T1AS Control 2.0 · firmware <b id="nav-fw">2.3.0</b></p>
+</nav>
+
+<main id="contenu" tabindex="-1">
+  <p class="sr-only" id="app-status" role="status" aria-live="polite"></p>
+
+  <!-- ================= ACCUEIL ================= -->
+  <section class="page" id="page-accueil" aria-labelledby="h-accueil">
+    <div class="home-head">
+      <div>
+        <p class="kicker" id="home-count">Appareils connectés</p>
+        <h1 id="h-accueil">Mes appareils</h1>
+      </div>
+      <div class="seg-icons" id="view-toggle" role="group" aria-label="Affichage">
+        <button type="button" data-v="grille" aria-pressed="true"><span data-icon="grid"></span><span class="sr-only">Grille</span></button>
+        <button type="button" data-v="liste" aria-pressed="false"><span data-icon="list"></span><span class="sr-only">Liste</span></button>
+      </div>
+    </div>
+    <div class="promos" id="home-promos"></div>
+    <div class="devices grille" id="devices"></div>
+  </section>
+
+  <!-- ================= PAGE D'UN APPAREIL ================= -->
+  <section class="page device-page" id="page-appareil" aria-labelledby="dev-name" hidden>
+    <div class="dev-head">
+      <a href="#accueil" class="back"><span data-icon="back"></span>Mes appareils</a>
+      <div class="dev-title">
+        <h1 id="dev-name">Appareil</h1>
+        <p class="dev-infos" id="dev-infos"></p>
+      </div>
+      <p class="dev-meta" id="dev-meta"></p>
+    </div>
+    <div class="dev-body">
+      <nav class="rail" id="rail" aria-label="Réglages de l'appareil"></nav>
+      <div class="dev-views">
+    <!-- ================= TABLEAU DE BORD ================= -->
+    <section class="dview" data-dev="pc" id="v-dashboard" aria-labelledby="h-dashboard" hidden>
+      <div class="view-head">
+        <div><p class="kicker">Vue d'ensemble</p><h2 id="h-dashboard">Tableau de bord</h2></div>
+        <p class="view-sub" id="dash-sub">Ton PC tourne normalement.</p>
+      </div>
+      <div class="dash-grid">
+        <div class="panel pc-panel">
+          <div class="pc-head">
+            <div><h3>T1AS Vortex</h3><p class="muted-2">Ryzen 7 9800X3D · RTX 5070 Ti · 32 Go DDR5</p></div>
+            <span class="mode-badge" id="dash-mode">Équilibré</span>
+          </div>
+          <div class="pc-preview" id="pc-preview"></div>
+          <fieldset class="seg" id="dash-modes"><legend class="sr-only">Mode de performance</legend></fieldset>
+        </div>
+        <div class="tiles">
+          <article class="tile"><h3>Processeur</h3><p class="big" id="t-cpu-temp">–</p><div class="meter"><i id="t-cpu-bar"></i></div><dl><div><dt>Charge</dt><dd id="t-cpu-load">–</dd></div><div><dt>Fréquence</dt><dd id="t-cpu-clk">–</dd></div><div><dt>Puissance</dt><dd id="t-cpu-w">–</dd></div></dl></article>
+          <article class="tile"><h3>Carte graphique</h3><p class="big" id="t-gpu-temp">–</p><div class="meter"><i id="t-gpu-bar"></i></div><dl><div><dt>Charge</dt><dd id="t-gpu-load">–</dd></div><div><dt>Fréquence</dt><dd id="t-gpu-clk">–</dd></div><div><dt>Puissance</dt><dd id="t-gpu-w">–</dd></div></dl></article>
+          <article class="tile"><h3>Mémoire</h3><p class="big" id="t-ram">–</p><div class="meter"><i id="t-ram-bar"></i></div><dl><div><dt>VRAM</dt><dd id="t-vram">–</dd></div><div><dt>SSD</dt><dd>1,24 / 2 To</dd></div></dl></article>
+          <article class="tile"><h3>Refroidissement</h3><p class="big" id="t-fan">–</p><div class="meter"><i id="t-fan-bar"></i></div><dl><div><dt>Arrière</dt><dd id="t-fan-rear">–</dd></div><div><dt>Pompe AIO</dt><dd id="t-pump">–</dd></div></dl></article>
+          <article class="tile wide"><h3>En jeu</h3><p class="big" id="t-fps">–</p><p class="muted-2" id="t-game">Lance un jeu depuis l'onglet Profils &amp; jeux pour voir les FPS.</p><dl><div><dt>Consommation totale</dt><dd id="t-total-w">–</dd></div></dl></article>
+        </div>
+        <div class="panel chart-panel" id="dash-chart-cpu">
+          <div class="chart-head"><h3>Température processeur</h3><b class="now"></b></div>
+          <svg class="chart" role="img" aria-labelledby="dash-chart-cpu-desc"></svg>
+          <p class="sr-only" id="dash-chart-cpu-desc">Température du processeur sur la dernière minute.</p>
+        </div>
+        <div class="panel chart-panel" id="dash-chart-gpu">
+          <div class="chart-head"><h3>Température carte graphique</h3><b class="now"></b></div>
+          <svg class="chart" role="img" aria-labelledby="dash-chart-gpu-desc"></svg>
+          <p class="sr-only" id="dash-chart-gpu-desc">Température de la carte graphique sur la dernière minute.</p>
+        </div>
+        <div class="panel events">
+          <h3>Activité</h3>
+          <ul id="events"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PERFORMANCE ================= -->
+    <section class="dview" data-dev="pc" id="v-performance" aria-labelledby="h-performance" hidden>
+      <div class="view-head">
+        <div><p class="kicker">Puissance</p><h2 id="h-performance">Performance</h2></div>
+        <p class="view-sub">Choisis un mode ou règle toi-même les limites de puissance et l'overclocking.</p>
+      </div>
+      <div class="panel">
+        <fieldset class="mode-cards" id="perf-modes"><legend>Mode de performance</legend></fieldset>
+      </div>
+      <div class="two-cols">
+        <div class="panel">
+          <h3>Réglages avancés</h3>
+          <p class="muted-2" style="margin-bottom:16px">Les changements ne s'appliquent qu'après avoir cliqué sur « Appliquer ».</p>
+          <div class="slider"><label for="p-cpu">Limite de puissance du processeur <output id="p-cpu-out"></output></label><input type="range" id="p-cpu" min="65" max="180" step="1"><p class="hint">Plus haut, c'est plus rapide mais plus chaud.</p></div>
+          <div class="slider"><label for="p-gpu">Limite de puissance de la carte graphique <output id="p-gpu-out"></output></label><input type="range" id="p-gpu" min="70" max="120" step="1"></div>
+          <div class="slider"><label for="p-core">Overclock fréquence GPU <output id="p-core-out"></output></label><input type="range" id="p-core" min="0" max="300" step="5"></div>
+          <div class="slider"><label for="p-mem">Overclock mémoire GPU <output id="p-mem-out"></output></label><input type="range" id="p-mem" min="0" max="1500" step="50"></div>
+          <div class="apply-row">
+            <button type="button" class="app-btn primary" id="p-apply" disabled>Appliquer</button>
+            <button type="button" class="app-btn" id="p-cancel" disabled>Annuler</button>
+            <span class="pending" id="p-pending" hidden>Modifications non appliquées</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Test de stabilité</h3>
+          <p class="muted-2" style="margin-bottom:16px">Pousse le PC à 100 % pendant 30 secondes pour vérifier que tes réglages tiennent.</p>
+          <div class="test-box">
+            <div class="ring-progress"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="val" id="test-ring" cx="60" cy="60" r="52"/></svg><strong id="test-pct">0 %</strong></div>
+            <dl class="test-stats">
+              <div><dt>CPU</dt><dd id="test-cpu">–</dd></div>
+              <div><dt>GPU</dt><dd id="test-gpu">–</dd></div>
+              <div><dt>Score</dt><dd id="test-score">–</dd></div>
+            </dl>
+          </div>
+          <p class="test-result" id="test-result" role="status" aria-live="polite"></p>
+          <button type="button" class="app-btn primary" id="test-start">Lancer le test</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VENTILATION ================= -->
+    <section class="dview" data-dev="pc" id="v-ventilation" aria-labelledby="h-ventilation" hidden>
+      <div class="view-head">
+        <div><p class="kicker">Refroidissement</p><h2 id="h-ventilation">Ventilation</h2></div>
+        <p class="view-sub">Déplace les points de la courbe : plus la température monte, plus les ventilateurs tournent vite.</p>
+      </div>
+      <div class="fan-tabs" role="tablist" aria-label="Groupe de ventilateurs" id="fan-tabs">
+        <button type="button" role="tab" id="ft-facade" aria-controls="fan-panel" aria-selected="true" data-group="facade">Ventilateurs façade ×3</button>
+        <button type="button" role="tab" id="ft-arriere" aria-controls="fan-panel" aria-selected="false" tabindex="-1" data-group="arriere">Ventilateur arrière</button>
+        <button type="button" role="tab" id="ft-pompe" aria-controls="fan-panel" aria-selected="false" tabindex="-1" data-group="pompe">Pompe watercooling</button>
+      </div>
+      <div class="panel" role="tabpanel" id="fan-panel" aria-labelledby="ft-facade">
+        <div class="fan-top">
+          <div>
+            <h3 id="fan-title">Ventilateurs façade</h3>
+            <p class="muted-2" id="fan-source">Suit la température de la carte graphique</p>
+          </div>
+          <div class="fan-live">
+            <div><span>Température</span><b id="fan-now-t">–</b></div>
+            <div><span>Vitesse</span><b id="fan-now-s">–</b></div>
+            <div><span>Tours/min</span><b id="fan-now-rpm">–</b></div>
+          </div>
+        </div>
+        <div class="chips-app" role="group" aria-label="Courbes prêtes" id="fan-presets">
+          <button type="button" data-preset="silencieux" aria-pressed="false">Silencieuse</button>
+          <button type="button" data-preset="equilibre" aria-pressed="false">Équilibrée</button>
+          <button type="button" data-preset="agressif" aria-pressed="false">Agressive</button>
+          <button type="button" data-preset="fixe" aria-pressed="false">Fixe 100 %</button>
+        </div>
+        <div class="curve-wrap">
+          <svg id="curve" viewBox="0 0 640 300" role="group" aria-label="Courbe de ventilation. Chaque point se règle avec les flèches haut et bas."></svg>
+        </div>
+        <details class="curve-table">
+          <summary>Régler les points en chiffres</summary>
+          <div class="curve-inputs" id="curve-inputs"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= ÉCLAIRAGE ================= -->
+    <section class="dview" data-dev="pc" id="v-eclairage" aria-labelledby="h-eclairage" hidden>
+      <div class="view-head">
+        <div><p class="kicker">RGB</p><h2 id="h-eclairage">Éclairage</h2></div>
+        <p class="view-sub">Choisis une zone du PC et règle sa couleur et son effet.</p>
+      </div>
+      <div class="light-grid">
+        <div class="panel">
+          <h3>Zones</h3>
+          <ul class="zones" id="zones"></ul>
+          <button type="button" class="app-btn" id="z-all" style="margin-top:14px;width:100%">Copier sur toutes les zones</button>
+        </div>
+        <div class="panel">
+          <h3 id="z-title">Ventilateurs</h3>
+          <fieldset class="swatches" id="z-swatches"><legend>Couleur</legend></fieldset>
+          <div class="color-custom"><label for="z-color">Couleur personnalisée</label><input type="color" id="z-color"><output id="z-hex"></output></div>
+          <div class="slider"><label for="z-effet">Effet</label>
+            <select id="z-effet" class="app-select">
+              <option value="static">Statique</option>
+              <option value="breath">Respiration</option>
+              <option value="rainbow">Arc-en-ciel</option>
+              <option value="cycle">Cycle des couleurs</option>
+              <option value="temp">Selon la température CPU</option>
+            </select>
+          </div>
+          <p class="hint" id="z-temp-hint" hidden>Bleu à 40 °C, violet vers 65 °C, rouge au-dessus de 80 °C.</p>
+          <div class="slider"><label for="z-bright">Luminosité <output id="z-bright-out"></output></label><input type="range" id="z-bright" min="0" max="100" step="5"></div>
+          <div class="slider"><label for="z-speed">Vitesse de l'effet <output id="z-speed-out"></output></label><input type="range" id="z-speed" min="10" max="100" step="5"></div>
+        </div>
+        <div class="panel pc-panel light-preview">
+          <div class="pc-preview big" id="pc-preview-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CAPTEURS ================= -->
+    <section class="dview" data-dev="pc" id="v-capteurs" aria-labelledby="h-capteurs" hidden>
+      <div class="view-head">
+        <div><p class="kicker">Monitoring</p><h2 id="h-capteurs">Capteurs</h2></div>
+        <div class="head-actions">
+          <button type="button" class="app-btn" id="s-reset">Remettre min/max à zéro</button>
+          <button type="button" class="app-btn primary" id="s-export">Exporter en CSV</button>
+        </div>
+      </div>
+      <div class="panel chart-panel" id="sensor-chart">
+        <div class="chart-head"><h3 id="sensor-chart-title">Température processeur · 2 min</h3><b class="now"></b></div>
+        <svg class="chart tall" role="img" aria-labelledby="sensor-chart-desc"></svg>
+        <p class="sr-only" id="sensor-chart-desc">Graphique du capteur choisi sur les deux dernières minutes.</p>
+      </div>
+      <div class="panel table-panel">
+        <table class="sensors">
+          <caption class="sr-only">Capteurs du PC. Choisis un capteur pour l'afficher dans le graphique.</caption>
+          <thead><tr><th scope="col">Graphique</th><th scope="col">Capteur</th><th scope="col">Actuel</th><th scope="col">Min</th><th scope="col">Max</th></tr></thead>
+          <tbody id="sensor-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+
+        <!-- ================= CLAVIER : ÉCLAIRAGE ================= -->
+        <section class="dview" id="kb-eclairage" aria-labelledby="h-kb-ecl" hidden>
+          <div class="view-head"><div><p class="kicker">RGB par touche</p><h2 id="h-kb-ecl">Éclairage</h2></div>
+            <fieldset class="seg" id="kb-mode"><legend class="sr-only">Mode d'éclairage</legend>
+              <input type="radio" name="kb-mode" id="kbm-e" value="effet"><label for="kbm-e">Effets</label>
+              <input type="radio" name="kb-mode" id="kbm-t" value="touche"><label for="kbm-t">Touche par touche</label>
+            </fieldset>
+          </div>
+          <div class="stage"><div class="kb-wrap big" id="kb-light-view"></div></div>
+          <div class="two-cols">
+            <div class="panel" id="kb-effet-zone">
+              <h3>Effet</h3>
+              <div class="slider"><label for="kb-effet">Effet lumineux</label>
+                <select id="kb-effet" class="app-select">
+                  <option value="static">Statique</option><option value="wave">Vague arc-en-ciel</option><option value="breath">Respiration</option>
+                  <option value="spectrum">Cycle des couleurs</option><option value="reactive">Réactif (s'allume quand tu tapes)</option><option value="off">Éteint</option>
+                </select></div>
+              <div id="kb-col-wrap">
+                <fieldset class="swatches" id="kb-col"></fieldset>
+                <div class="color-custom"><label for="kb-col-custom">Couleur perso</label><input type="color" id="kb-col-custom"></div>
+              </div>
+              <div class="slider"><label for="kb-speed">Vitesse <output id="kb-speed-out"></output></label><input type="range" id="kb-speed" min="10" max="100" step="5"></div>
+            </div>
+            <div class="panel" id="kb-perkey-zone" hidden>
+              <h3>Pinceau</h3>
+              <fieldset class="swatches" id="kb-brush"></fieldset>
+              <div class="color-custom"><label for="kb-brush-custom">Couleur perso</label><input type="color" id="kb-brush-custom"></div>
+              <p class="hint">Clique ou glisse sur les touches pour les peindre. Au clavier : flèches pour se déplacer, Entrée pour peindre.</p>
+              <div class="apply-row">
+                <button type="button" class="app-btn" id="kb-fill">Tout peindre</button>
+                <button type="button" class="app-btn" id="kb-wasd">Zone de jeu</button>
+                <button type="button" class="app-btn danger" id="kb-clear">Tout éteindre</button>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Luminosité</h3>
+              <div class="slider"><label for="kb-bright">Luminosité du clavier <output id="kb-bright-out"></output></label><input type="range" id="kb-bright" min="0" max="100" step="5"></div>
+              <p class="hint">L'éclairage est enregistré dans la mémoire du clavier : il reste même sur un autre PC.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= CLAVIER : TOUCHES ================= -->
+        <section class="dview" id="kb-touches" aria-labelledby="h-kb-touches" hidden>
+          <div class="view-head"><div><p class="kicker">Affectations</p><h2 id="h-kb-touches">Touches &amp; macros</h2></div>
+            <fieldset class="seg" id="kb-layer"><legend class="sr-only">Calque</legend>
+              <input type="radio" name="kb-layer" id="kbl-b" value="base" checked><label for="kbl-b">Base</label>
+              <input type="radio" name="kb-layer" id="kbl-f" value="fn"><label for="kbl-f">Fn</label>
+            </fieldset>
+          </div>
+          <div class="stage"><div class="kb-wrap big" id="kb-assign-view"></div></div>
+          <div class="three-cols">
+            <div class="panel">
+              <p class="kicker">Touche sélectionnée</p>
+              <h3 id="kb-key-name">Q</h3>
+              <div id="kb-key-editor"></div>
+              <button type="button" class="app-btn" id="kb-key-reset">Remettre par défaut</button>
+            </div>
+            <div class="panel">
+              <h3>Touches personnalisées</h3>
+              <ul class="assign-list" id="kb-assign-list"></ul>
+              <button type="button" class="app-btn danger" id="kb-assign-reset">Tout remettre par défaut</button>
+            </div>
+            <div class="panel">
+              <h3>Macros</h3>
+              <div id="kb-macros"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= CLAVIER : PERFORMANCE ================= -->
+        <section class="dview" id="kb-performance" aria-labelledby="h-kb-perf" hidden>
+          <div class="view-head"><div><p class="kicker">Switchs magnétiques</p><h2 id="h-kb-perf">Performance</h2></div>
+            <div class="chips-app" role="group" aria-label="Préréglages">
+              <button type="button" data-act-preset="fps">Compétition FPS</button>
+              <button type="button" data-act-preset="equilibre">Équilibré</button>
+              <button type="button" data-act-preset="frappe">Frappe</button>
+            </div>
+          </div>
+          <div class="two-cols">
+            <div class="panel switch-panel">
+              <h3>Point d'activation</h3>
+              <svg id="switch-svg" viewBox="0 0 260 220" aria-hidden="true" focusable="false">
+                <rect x="70" y="190" width="120" height="14" rx="4" fill="#1c1f27"/>
+                <rect x="112" y="40" width="36" height="160" rx="6" fill="#15171e" stroke="#2a2e39"/>
+                <g class="sw-cap"><rect x="62" y="6" width="136" height="30" rx="8" fill="var(--accent)"/><rect x="66" y="9" width="128" height="12" rx="5" fill="#fff" opacity=".25"/><rect x="122" y="36" width="16" height="40" rx="3" fill="#cfd6e6"/></g>
+                <line x1="40" x2="220" y1="30" y2="30" stroke="#3a3f4d" stroke-dasharray="4 4"/>
+                <text x="40" y="24" class="sw-txt">0 mm</text>
+                <line x1="40" x2="220" y1="180" y2="180" stroke="#3a3f4d" stroke-dasharray="4 4"/>
+                <text x="40" y="196" class="sw-txt">4 mm</text>
+                <line id="switch-act" x1="40" x2="220" y1="75" y2="75" class="sw-act"/>
+                <text id="switch-act-txt" x="222" y="70" class="sw-txt act" text-anchor="end">Activation</text>
+              </svg>
+              <div class="slider"><label for="kb-act">Profondeur d'activation <output id="kb-act-out"></output></label><input type="range" id="kb-act" min="0.1" max="4" step="0.1"><p class="hint">0,1 mm = la touche réagit dès que tu l'effleures. 4 mm = il faut l'enfoncer à fond.</p></div>
+              <p class="big-stat">Gain de réaction estimé <b id="kb-gain">–</b><span>par rapport à un clavier mécanique classique</span></p>
+            </div>
+            <div class="panel">
+              <h3>Réactivité</h3>
+              <label class="switch"><input type="checkbox" id="kb-rapid"><span class="track"></span>Rapid Trigger (la touche se relâche dès que tu remontes le doigt)</label>
+              <div class="slider"><label for="kb-sens">Sensibilité du Rapid Trigger <output id="kb-sens-out"></output></label><input type="range" id="kb-sens" min="0.05" max="1" step="0.05"></div>
+              <label class="switch"><input type="checkbox" id="kb-snap"><span class="track"></span>Snap Tap (gauche/droite : la dernière touche gagne)</label>
+              <fieldset class="seg small" id="kb-poll-set"><legend>Fréquence d'interrogation</legend>
+                <input type="radio" name="kb-poll" id="kbp-1" value="1000"><label for="kbp-1">1000 Hz</label>
+                <input type="radio" name="kb-poll" id="kbp-4" value="4000"><label for="kbp-4">4000 Hz</label>
+                <input type="radio" name="kb-poll" id="kbp-8" value="8000"><label for="kbp-8">8000 Hz</label>
+              </fieldset>
+              <h3 style="margin-top:8px">Mode jeu</h3>
+              <label class="switch"><input type="checkbox" id="kb-win"><span class="track"></span>Bloquer la touche Windows</label>
+              <label class="switch"><input type="checkbox" id="kb-alttab"><span class="track"></span>Bloquer Alt + Tab</label>
+              <label class="switch"><input type="checkbox" id="kb-altf4"><span class="track"></span>Bloquer Alt + F4</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= CLAVIER : TESTEUR ================= -->
+        <section class="dview" id="kb-test" aria-labelledby="h-kb-test" hidden>
+          <div class="view-head"><div><p class="kicker">Diagnostic</p><h2 id="h-kb-test">Testeur de touches</h2></div>
+            <div class="apply-row">
+              <button type="button" class="app-btn primary" id="kt-capture" aria-pressed="false">Capturer toutes les touches</button>
+              <button type="button" class="app-btn" id="kt-reset">Remettre à zéro</button>
+            </div>
+          </div>
+          <p class="view-sub" style="margin-bottom:16px">Appuie sur les touches de ton vrai clavier : elles s'allument ici. Active la capture pour tester aussi Tab, les flèches ou Alt sans quitter la page.</p>
+          <div class="stage" id="kt-zone"><div class="kb-wrap big" id="kb-test-view"></div></div>
+          <div class="stats-row">
+            <div class="stat-box"><span>Touches testées</span><b id="kt-count">0</b><div class="meter"><i id="kt-bar"></i></div></div>
+            <div class="stat-box"><span>Appuis au total</span><b id="kt-total">0</b></div>
+            <div class="stat-box"><span>Touches en même temps (max)</span><b id="kt-max">0</b></div>
+            <div class="stat-box wide"><span>Dernière touche</span><b id="kt-last">–</b></div>
+          </div>
+        </section>
+
+        <!-- ================= SOURIS : DPI ================= -->
+        <section class="dview" id="ms-dpi" aria-labelledby="h-ms-dpi" hidden>
+          <div class="view-head"><div><p class="kicker">Capteur</p><h2 id="h-ms-dpi">Sensibilité DPI</h2></div></div>
+          <div class="ms-layout">
+            <div class="panel center-panel">
+              <div class="ms-wrap big" id="ms-dpi-view"></div>
+              <p class="dpi-big" id="ms-dpi-big" aria-hidden="true"></p>
+            </div>
+            <div class="panel">
+              <h3>Niveaux DPI</h3>
+              <p class="hint" style="margin-bottom:10px">Le bouton sous la molette passe d'un niveau à l'autre. Chaque niveau a sa couleur.</p>
+              <fieldset class="lvl-fs"><legend class="sr-only">Niveau actif</legend><ul class="levels" id="ms-levels"></ul></fieldset>
+              <button type="button" class="app-btn" id="ms-add">+ Ajouter un niveau</button>
+              <div class="slider" style="margin-top:16px"><label for="ms-slider">Réglage fin du niveau actif <output id="ms-slider-out"></output></label><input type="range" id="ms-slider" min="100" max="26000" step="50"></div>
+              <div class="slider"><label for="ms-shift">DPI Shift (maintenu pour viser) <output id="ms-shift-out"></output></label><input type="range" id="ms-shift" min="100" max="3200" step="50"></div>
+            </div>
+            <div class="panel">
+              <h3>Capteur</h3>
+              <fieldset class="seg small" id="ms-poll-set"><legend>Fréquence d'interrogation</legend>
+                <input type="radio" name="ms-poll" id="msp-1" value="1000"><label for="msp-1">1000</label>
+                <input type="radio" name="ms-poll" id="msp-2" value="2000"><label for="msp-2">2000</label>
+                <input type="radio" name="ms-poll" id="msp-4" value="4000"><label for="msp-4">4000</label>
+                <input type="radio" name="ms-poll" id="msp-8" value="8000"><label for="msp-8">8000 Hz</label>
+              </fieldset>
+              <fieldset class="seg small" id="ms-lod-set"><legend>Distance de décrochage</legend>
+                <input type="radio" name="ms-lod" id="msl-1" value="1"><label for="msl-1">1 mm</label>
+                <input type="radio" name="ms-lod" id="msl-2" value="2"><label for="msl-2">2 mm</label>
+              </fieldset>
+              <label class="switch"><input type="checkbox" id="ms-angle"><span class="track"></span>Correction d'angle (lignes droites)</label>
+              <label class="switch"><input type="checkbox" id="ms-motion"><span class="track"></span>Motion Sync (mouvements plus réguliers)</label>
+              <h3 style="margin-top:10px">Calculateur eDPI</h3>
+              <div class="slider"><label for="ms-sens">Ta sensibilité dans le jeu</label><input type="number" id="ms-sens" class="app-input" min="0.01" max="20" step="0.01"></div>
+              <dl class="kv"><div><dt>eDPI</dt><dd id="ms-edpi">–</dd></div><div><dt>Distance pour un 360°</dt><dd id="ms-cm360">–</dd></div><div><dt>Profil</dt><dd id="ms-profil-jeu">–</dd></div></dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SOURIS : BOUTONS ================= -->
+        <section class="dview" id="ms-boutons" aria-labelledby="h-ms-btn" hidden>
+          <div class="view-head"><div><p class="kicker">Affectations</p><h2 id="h-ms-btn">Boutons</h2></div></div>
+          <div class="ms-layout">
+            <div class="panel center-panel"><div class="ms-wrap big" id="ms-btn-view"></div><p class="hint">Clique sur un bouton de la souris pour le modifier.</p></div>
+            <div class="panel">
+              <p class="kicker">Bouton sélectionné</p>
+              <h3 id="ms-btn-name">–</h3>
+              <p class="hint" id="ms-btn-def"></p>
+              <div id="ms-btn-editor" style="margin-top:12px"></div>
+            </div>
+            <div class="panel"><h3>Tous les boutons</h3><ul class="btn-list" id="ms-btn-list"></ul></div>
+          </div>
+        </section>
+
+        <!-- ================= SOURIS : ÉCLAIRAGE ================= -->
+        <section class="dview" id="ms-eclairage" aria-labelledby="h-ms-ecl" hidden>
+          <div class="view-head"><div><p class="kicker">RGB</p><h2 id="h-ms-ecl">Éclairage</h2></div></div>
+          <div class="ms-layout two">
+            <div class="panel center-panel"><div class="ms-wrap big" id="ms-light-view"></div></div>
+            <div class="panel">
+              <fieldset class="swatches" id="ms-col"></fieldset>
+              <div class="color-custom"><label for="ms-col-custom">Couleur perso</label><input type="color" id="ms-col-custom"></div>
+              <div class="slider"><label for="ms-effet">Effet</label><select id="ms-effet" class="app-select"><option value="static">Statique</option><option value="breath">Respiration</option><option value="spectrum">Cycle des couleurs</option><option value="off">Éteint</option></select></div>
+              <div class="slider"><label for="ms-bright">Luminosité <output id="ms-bright-out"></output></label><input type="range" id="ms-bright" min="0" max="100" step="5"></div>
+              <div class="slider"><label for="ms-speed">Vitesse <output id="ms-speed-out"></output></label><input type="range" id="ms-speed" min="10" max="100" step="5"></div>
+              <label class="switch"><input type="checkbox" id="ms-eco"><span class="track"></span>Éteindre la lumière sous 15 % de batterie</label>
+              <p class="big-stat">Autonomie avec ces réglages <b id="ms-light-auto">–</b></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SOURIS : BATTERIE ================= -->
+        <section class="dview" id="ms-batterie" aria-labelledby="h-ms-batt" hidden>
+          <div class="view-head"><div><p class="kicker">Sans fil</p><h2 id="h-ms-batt">Batterie &amp; sans fil</h2></div></div>
+          <div class="two-cols">
+            <div class="panel batt-panel">
+              <div class="ring-progress big"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="val" id="ms-batt-ring" cx="60" cy="60" r="52"/></svg><strong id="ms-batt-pct">–</strong></div>
+              <dl class="kv"><div><dt>Temps restant</dt><dd id="ms-batt-left">–</dd></div><div><dt>Autonomie pleine charge</dt><dd id="ms-batt-total">–</dd></div></dl>
+              <ul class="tips" id="ms-batt-tips"></ul>
+            </div>
+            <div class="panel">
+              <fieldset class="seg small" id="ms-co-set"><legend>Connexion</legend>
+                <input type="radio" name="ms-co" id="msc-24" value="24"><label for="msc-24">Sans fil 2,4 GHz</label>
+                <input type="radio" name="ms-co" id="msc-bt" value="bt"><label for="msc-bt">Bluetooth</label>
+              </fieldset>
+              <div class="slider"><label for="ms-veille">Mise en veille après <output id="ms-veille-out"></output></label><input type="range" id="ms-veille" min="1" max="30" step="1"></div>
+              <p class="hint">La souris se réveille dès que tu la bouges.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SOURIS : TEST ================= -->
+        <section class="dview" id="ms-test" aria-labelledby="h-ms-test" hidden>
+          <div class="view-head"><div><p class="kicker">Diagnostic</p><h2 id="h-ms-test">Test du capteur</h2></div><button type="button" class="app-btn" id="mt-reset">Remettre à zéro</button></div>
+          <div class="ms-layout two wide-first">
+            <div class="panel">
+              <p class="view-sub" style="margin-bottom:12px">Bouge ta souris et clique dans la zone : l'appli mesure la fréquence réelle et la vitesse.</p>
+              <canvas id="ms-pad" class="pad" aria-label="Zone de test : bouge la souris et clique ici"></canvas>
+            </div>
+            <div class="panel">
+              <div class="ms-wrap small" id="ms-test-mini"></div>
+              <dl class="kv"><div><dt>Fréquence mesurée</dt><dd id="mt-rate">–</dd></div><div><dt>Vitesse</dt><dd id="mt-speed">–</dd></div><div><dt>Double-clic</dt><dd id="mt-dbl">–</dd></div></dl>
+              <ul class="click-grid">
+                <li><span>Gauche</span><b id="mt-c-gauche">0</b></li><li><span>Droit</span><b id="mt-c-droit">0</b></li><li><span>Molette</span><b id="mt-c-molette">0</b></li>
+                <li><span>Avant</span><b id="mt-c-avant">0</b></li><li><span>Arrière</span><b id="mt-c-arriere">0</b></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= CASQUE : AUDIO ================= -->
+        <section class="dview" id="hs-audio" aria-labelledby="h-hs-audio" hidden>
+          <div class="view-head"><div><p class="kicker">Son</p><h2 id="h-hs-audio">Audio &amp; égaliseur</h2></div>
+            <label class="switch"><input type="checkbox" id="hs-eq-on"><span class="track"></span>Égaliseur activé</label></div>
+          <div class="panel">
+            <div class="chips-app" role="group" aria-label="Préréglages de l'égaliseur" id="hs-presets"></div>
+            <div class="curve-wrap"><svg id="hs-eq" viewBox="0 0 680 260" role="group" aria-label="Égaliseur 10 bandes. Chaque point se règle avec les flèches haut et bas."></svg></div>
+          </div>
+          <div class="ms-layout two">
+            <div class="panel center-panel"><div class="hs-wrap" id="hs-audio-view"></div></div>
+            <div class="panel">
+              <div class="slider"><label for="hs-vol">Volume du casque <output id="hs-vol-out"></output></label><input type="range" id="hs-vol" min="0" max="100" step="1"></div>
+              <label class="switch"><input type="checkbox" id="hs-surround"><span class="track"></span>Son surround 7.1</label>
+              <p class="hint" id="hs-surround-txt"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= CASQUE : MICRO ================= -->
+        <section class="dview" id="hs-micro" aria-labelledby="h-hs-mic" hidden>
+          <div class="view-head"><div><p class="kicker">Voix</p><h2 id="h-hs-mic">Micro</h2></div>
+            <button type="button" class="app-btn primary" id="mic-test" aria-pressed="false">Tester mon micro</button></div>
+          <div class="panel mic-panel">
+            <div class="mic-meter"><div class="mic-track"><i id="mic-bar"></i><span class="mic-gate" id="mic-gate-line" aria-hidden="true"></span></div><b id="mic-db">–</b></div>
+            <p class="mic-state" id="mic-state">Clique sur « Tester mon micro » et parle.</p>
+            <p class="hint" id="mic-msg" role="status" aria-live="polite"></p>
+          </div>
+          <div class="two-cols">
+            <div class="panel">
+              <div class="slider"><label for="hs-micvol">Volume du micro <output id="hs-micvol-out"></output></label><input type="range" id="hs-micvol" min="0" max="100" step="1"></div>
+              <fieldset class="seg small" id="hs-nr-set"><legend>Réduction de bruit</legend>
+                <input type="radio" name="hs-nr" id="hsn-0" value="off"><label for="hsn-0">Désactivée</label>
+                <input type="radio" name="hs-nr" id="hsn-1" value="leger"><label for="hsn-1">Légère</label>
+                <input type="radio" name="hs-nr" id="hsn-2" value="fort"><label for="hsn-2">Forte</label>
+              </fieldset>
+            </div>
+            <div class="panel">
+              <div class="slider"><label for="hs-side">Retour micro (t'entendre dans le casque) <output id="hs-side-out"></output></label><input type="range" id="hs-side" min="0" max="100" step="5"></div>
+              <div class="slider"><label for="hs-gate">Seuil de déclenchement <output id="hs-gate-out"></output></label><input type="range" id="hs-gate" min="-80" max="-10" step="1"><p class="hint">En dessous de ce niveau, le micro se coupe (la ligne blanche sur la barre).</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= CASQUE : ÉCLAIRAGE ================= -->
+        <section class="dview" id="hs-eclairage" aria-labelledby="h-hs-ecl" hidden>
+          <div class="view-head"><div><p class="kicker">RGB</p><h2 id="h-hs-ecl">Éclairage</h2></div></div>
+          <div class="ms-layout two">
+            <div class="panel center-panel"><div class="hs-wrap big" id="hs-light-view"></div></div>
+            <div class="panel">
+              <fieldset class="swatches" id="hs-col"></fieldset>
+              <div class="color-custom"><label for="hs-col-custom">Couleur perso</label><input type="color" id="hs-col-custom"></div>
+              <div class="slider"><label for="hs-effet">Effet</label><select id="hs-effet" class="app-select"><option value="static">Statique</option><option value="breath">Respiration</option><option value="spectrum">Cycle des couleurs</option><option value="off">Éteint</option></select></div>
+              <div class="slider"><label for="hs-bright">Luminosité <output id="hs-bright-out"></output></label><input type="range" id="hs-bright" min="0" max="100" step="5"></div>
+              <div class="slider"><label for="hs-speed">Vitesse <output id="hs-speed-out"></output></label><input type="range" id="hs-speed" min="10" max="100" step="5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= CASQUE : BATTERIE ================= -->
+        <section class="dview" id="hs-batterie" aria-labelledby="h-hs-batt" hidden>
+          <div class="view-head"><div><p class="kicker">Autonomie</p><h2 id="h-hs-batt">Batterie</h2></div></div>
+          <p class="alert" id="hs-batt-warn" hidden>Batterie faible : branche ton casque bientôt. 15 minutes de charge = 6 heures d'écoute.</p>
+          <div class="two-cols">
+            <div class="panel batt-panel">
+              <div class="ring-progress big"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="val" id="hs-batt-ring" cx="60" cy="60" r="52"/></svg><strong id="hs-batt-pct">–</strong></div>
+              <dl class="kv"><div><dt>Temps restant</dt><dd id="hs-batt-left">–</dd></div><div><dt>Autonomie pleine charge</dt><dd id="hs-batt-total">–</dd></div></dl>
+            </div>
+            <div class="panel">
+              <label class="switch"><input type="checkbox" id="hs-eco"><span class="track"></span>Mode économie (lumière réduite à 30 %)</label>
+              <div class="slider"><label for="hs-off">Extinction automatique après <output id="hs-off-out"></output></label><input type="range" id="hs-off" min="5" max="120" step="5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= LAMPE ================= -->
+        <section class="dview" id="lp-lumiere" aria-labelledby="h-lp" hidden>
+          <div class="view-head"><div><p class="kicker">Streaming</p><h2 id="h-lp">Lumière</h2></div>
+            <label class="switch"><input type="checkbox" id="lp-on"><span class="track"></span>Allumée</label></div>
+          <div class="ms-layout two">
+            <div class="panel center-panel"><div class="lp-wrap big" id="lp-view"></div></div>
+            <div class="panel">
+              <div class="slider"><label for="lp-bright">Luminosité <output id="lp-bright-out"></output></label><input type="range" id="lp-bright" min="1" max="100" step="1"></div>
+              <div class="slider"><label for="lp-k">Température de couleur <output id="lp-k-out"></output></label><input type="range" id="lp-k" class="kelvin" min="2700" max="6500" step="100"></div>
+              <div class="chips-app" role="group" aria-label="Ambiances" id="lp-presets"></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONFIGS DE JEU ================= -->
+  <section class="page" id="page-configs" aria-labelledby="h-configs" hidden>
+    <div class="home-head">
+      <div>
+        <p class="kicker">Un clic, tout ton setup est réglé</p>
+        <h1 id="h-configs">Configs de jeu</h1>
+        <p class="view-sub">Choisis un jeu ou un usage : T1AS Control règle le mode du PC, les DPI, le clavier, l'égaliseur du casque et l'éclairage en même temps.</p>
+      </div>
+      <p class="cfg-active" id="cfg-active"></p>
+    </div>
+    <div class="toolbar">
+      <div class="chips-app filtres" id="cfg-filtres" role="group" aria-label="Catégories"></div>
+      <div class="search"><label for="cfg-search" class="sr-only">Chercher un jeu</label><span data-icon="search"></span><input type="search" id="cfg-search" class="app-input" placeholder="Chercher un jeu…"></div>
+    </div>
+    <div class="cfg-layout">
+      <div>
+        <ul class="cfg-grid" id="cfg-grid"></ul>
+        <form class="panel cfg-new" id="cfg-new">
+          <h2>Créer ma config</h2>
+          <p class="hint">Règle tes appareils comme tu aimes, puis enregistre tout dans une config à toi.</p>
+          <div class="cfg-new-row">
+            <div class="slider"><label for="cfg-new-nom">Nom de la config</label><input id="cfg-new-nom" class="app-input" maxlength="24" placeholder="Ex. : Ranked du soir"></div>
+            <button type="submit" class="app-btn primary"><span data-icon="save"></span><span>Enregistrer mes réglages</span></button>
+          </div>
+          <p class="cfg-msg" id="cfg-new-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <aside class="panel cfg-detail" id="cfg-detail" aria-labelledby="cfg-d-titre"></aside>
+    </div>
+  </section>
+
+  <!-- ================= NOUVEAUTÉS ================= -->
+  <section class="page" id="page-nouveautes" aria-labelledby="h-nouveautes" hidden>
+    <div class="home-head">
+      <div>
+        <p class="kicker">Boutique T1AS</p>
+        <h1 id="h-nouveautes">Nouveautés</h1>
+      </div>
+      <button type="button" class="app-btn cart-btn" id="nv-cart-btn"><span data-icon="cart"></span><span>Panier</span><span class="cart-count" hidden>0</span></button>
+    </div>
+
+    <div class="nv-hero">
+      <div class="nv-hero-txt">
+        <p class="nv-hero-badge"><span data-icon="sparkle"></span>Précommande ouverte</p>
+        <h2>T1AS Glide Pro 2</h2>
+        <p class="nv-hero-sub">8000 Hz sans fil, capteur 30 000 DPI et seulement 47 g. Notre souris la plus rapide.</p>
+        <ul class="nv-hero-specs"><li><b>47 g</b><span>poids</span></li><li><b>8K</b><span>Hz sans fil</span></li><li><b>95 h</b><span>autonomie</span></li><li><b>30K</b><span>DPI</span></li></ul>
+        <p class="field-label">Sortie dans</p>
+        <div class="countdown" id="nv-cd" role="timer" aria-label="Temps avant la sortie"></div>
+        <div class="nv-hero-color"><fieldset class="nv-var big" id="nv-hero-var"></fieldset><span id="nv-hero-var-nom">Noir carbone</span></div>
+        <div class="apply-row">
+          <button type="button" class="app-btn primary big" data-add="glide-pro-2"><span data-icon="cart"></span><span>Précommander · CHF 159.–</span></button>
+          <button type="button" class="app-btn big" data-open="glide-pro-2">Voir la fiche</button>
+        </div>
+      </div>
+      <div class="nv-hero-vis" id="nv-hero-vis"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips-app filtres" id="nv-cats" role="group" aria-label="Catégories de produits"></div>
+      <div class="sort"><label for="nv-tri">Trier par</label>
+        <select id="nv-tri" class="app-select"><option value="nouveau">Nouveautés</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="note">Mieux notés</option></select></div>
+    </div>
+    <ul class="nv-grid" id="nv-grid"></ul>
+
+    <div class="cmp-bar" id="nv-cmp-bar" hidden>
+      <span class="cmp-bar-t"><span data-icon="columns"></span>Comparateur</span>
+      <ul id="nv-cmp-list"></ul>
+      <button type="button" class="app-btn primary" id="nv-cmp-go"><span data-icon="columns"></span><span>Comparer</span></button>
+    </div>
+  </section>
+
+  <!-- ================= PROFILS ================= -->
+    <!-- ================= PROFILS & JEUX ================= -->
+    <section class="page" id="page-profils" aria-labelledby="h-profils" hidden>
+<div id="v-profils">
+      <div class="view-head">
+        <div><p class="kicker">Automatisation</p><h1 id="h-profils">Profils &amp; jeux</h1></div>
+        <label class="switch"><input type="checkbox" id="auto-switch"><span class="track"></span>Changer de profil quand un jeu se lance</label>
+      </div>
+      <div class="two-cols">
+        <div class="panel">
+          <h2>Mes profils</h2>
+          <ul class="profile-list" id="profile-list"></ul>
+          <div class="apply-row">
+            <button type="button" class="app-btn" id="pr-new">+ Nouveau</button>
+            <button type="button" class="app-btn" id="pr-dup">Dupliquer</button>
+            <button type="button" class="app-btn danger" id="pr-del">Supprimer</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Réglages du profil</h2>
+          <div class="slider"><label for="pr-name">Nom</label><input id="pr-name" class="app-input" maxlength="24"></div>
+          <div class="slider"><label for="pr-game">Activer automatiquement avec</label><select id="pr-game" class="app-select"></select></div>
+          <dl class="pr-summary" id="pr-summary"></dl>
+          <p class="hint">Le mode, la ventilation et l'éclairage se règlent dans leurs onglets et sont enregistrés dans le profil actif.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Jeux et logiciels détectés</h2>
+        <ul class="games" id="games"></ul>
+      </div>
+    </div>
+    </section>
+
+  <!-- ================= PARAMÈTRES ================= -->
+    <!-- ================= PARAMÈTRES ================= -->
+    <section class="page" id="page-parametres" aria-labelledby="h-parametres" hidden>
+<div id="v-parametres">
+      <div class="view-head">
+        <div><p class="kicker">Appli</p><h1 id="h-parametres">Paramètres</h1></div>
+      </div>
+      <div class="two-cols">
+        <div class="panel">
+          <h2>Général</h2>
+          <fieldset class="seg small" id="set-unit"><legend>Unité de température</legend>
+            <input type="radio" name="unit" id="u-c" value="C"><label for="u-c">Celsius °C</label>
+            <input type="radio" name="unit" id="u-f" value="F"><label for="u-f">Fahrenheit °F</label>
+          </fieldset>
+          <div class="slider"><label for="set-rate">Fréquence de mise à jour des capteurs</label>
+            <select id="set-rate" class="app-select"><option value="500">0,5 seconde</option><option value="1000">1 seconde</option><option value="2000">2 secondes</option></select></div>
+          <label class="switch"><input type="checkbox" id="set-startup"><span class="track"></span>Démarrer avec Windows</label>
+          <label class="switch"><input type="checkbox" id="set-tray"><span class="track"></span>Réduire dans la barre des tâches</label>
+        </div>
+        <div class="panel">
+          <h2>Alertes</h2>
+          <label class="switch"><input type="checkbox" id="set-alert"><span class="track"></span>Me prévenir si le PC chauffe trop</label>
+          <div class="slider" style="margin-top:8px"><label for="set-alert-t">Seuil d'alerte <output id="set-alert-out"></output></label><input type="range" id="set-alert-t" min="65" max="95" step="1"></div>
+          <p class="hint">Pour tester, baisse le seuil à 70 °C et lance le test de stabilité.</p>
+        </div>
+        <div class="panel">
+          <h2>Firmware du contrôleur</h2>
+          <p>Version installée <b id="fw-version">2.3.0</b></p>
+          <div class="fw-bar" hidden id="fw-bar"><i></i></div>
+          <p class="test-result" id="fw-msg" role="status" aria-live="polite"></p>
+          <button type="button" class="app-btn primary" id="fw-check">Rechercher une mise à jour</button>
+        </div>
+        <div class="panel">
+          <h2>Apparence</h2>
+          <fieldset class="swatches accent-sw" id="set-accent"></fieldset>
+          <p class="hint">Change la couleur des boutons et des curseurs dans toute l'appli.</p>
+        </div>
+        <div class="panel">
+          <h2>Réinitialiser</h2>
+          <p class="muted-2" style="margin-bottom:14px">Efface tous tes profils et réglages enregistrés sur cet ordinateur.</p>
+          <button type="button" class="app-btn danger" id="set-reset">Réinitialiser l'appli</button>
+          <p class="muted-2" style="margin-top:18px;font-size:13px">T1AS Control 1.0 · Les mesures sont simulées dans le navigateur pour ce projet scolaire.</p>
+        </div>
+      </div>
+    </div>
+    </section>
+</main>
+
+<div class="modal" id="nv-modal" role="dialog" aria-modal="true" aria-labelledby="nv-m-titre" hidden>
+  <div class="modal-box product-box" id="nv-m-body">
+    <button type="button" class="icon-btn modal-x" id="nv-m-close"><span data-icon="x"></span><span class="sr-only">Fermer la fiche</span></button>
+    <div class="pb-vis" id="nv-m-vis"></div>
+    <div class="pb-info" id="nv-m-info"></div>
+  </div>
+</div>
+
+<div class="modal" id="nv-cmp-modal" role="dialog" aria-modal="true" aria-labelledby="nv-cmp-titre" hidden>
+  <div class="modal-box cmp-box">
+    <button type="button" class="icon-btn modal-x" id="nv-cmp-close"><span data-icon="x"></span><span class="sr-only">Fermer le comparateur</span></button>
+    <h2 id="nv-cmp-titre">Comparaison</h2>
+    <div class="cmp-scroll" id="nv-cmp-table"></div>
+  </div>
+</div>
+
+<div class="modal side" id="nv-cart" role="dialog" aria-modal="true" aria-labelledby="nv-cart-titre" hidden>
+  <div class="cart-box">
+    <div class="cart-head"><h2 id="nv-cart-titre">Mon panier</h2><button type="button" class="icon-btn" id="nv-cart-close"><span data-icon="x"></span><span class="sr-only">Fermer le panier</span></button></div>
+    <div id="nv-cart-main">
+      <ul class="cart-list" id="nv-cart-list"></ul>
+      <div class="cart-foot">
+        <p class="hint" id="nv-cart-free"></p>
+        <div class="meter"><i id="nv-cart-free-bar"></i></div>
+        <dl class="kv" id="nv-cart-sum"></dl>
+        <button type="button" class="app-btn primary big full" id="nv-order"><span data-icon="check"></span><span>Commander</span></button>
+        <p class="hint center">Paiement sécurisé · TWINT, carte, facture · retour 30 jours</p>
+      </div>
+    </div>
+    <div class="cart-done" id="nv-done" hidden>
+      <span class="done-ic" data-icon="check"></span>
+      <h3>Merci pour ta commande !</h3>
+      <p id="nv-done-txt"></p>
+      <button type="button" class="app-btn primary" id="nv-done-ok">Continuer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="scan-modal" role="dialog" aria-modal="true" aria-labelledby="scan-titre" hidden>
+  <div class="modal-box">
+    <div class="radar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+    <h2 id="scan-titre">Recherche d'appareils…</h2>
+    <p id="scan-texte" role="status" aria-live="polite"></p>
+    <div class="apply-row center">
+      <button type="button" class="app-btn primary" id="scan-add" hidden>Ajouter</button>
+      <button type="button" class="app-btn" id="scan-close">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/ui.js"></script>
+<script src="js/visuels.js"></script>
+<script src="js/visuels-produits.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/pc.js"></script>
+<script src="js/clavier.js"></script>
+<script src="js/souris.js"></script>
+<script src="js/casque.js"></script>
+<script src="js/lampe.js"></script>
+<script src="js/configs.js"></script>
+<script src="js/nouveautes.js"></script>
+<script src="js/shell.js"></script>
+<script>document.querySelectorAll("[data-icon]").forEach(function(e){e.outerHTML=T1AS.icon(e.getAttribute("data-icon"));});</script>
+</body>
+</html>
