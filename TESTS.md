@@ -28,8 +28,19 @@ Premier passage le 15 décembre 2026, sur une copie locale du site, par un scrip
 
 | Problème | Gravité | Commit |
 | --- | --- | --- |
+| Sam va voir les Nouveautés avant les configs de jeu : sur l'accueil, les deux bannières avaient la même taille | gênant, il s'éloigne de la tâche | https://github.com/mathias903/m291-mathias3/commit/f1454484967a853792b760ecc547f2d25db6dcbd |
+| Sam a de la peine avec les réglages proposés pour chaque jeu : les mots techniques n'étaient pas expliqués | gênant | https://github.com/mathias903/m291-mathias3/commit/9dc87a32bd3553bd05d34712b06a92479bbb44b5 |
+| L'éclairage ne changeait plus quand on appliquait une config (trouvé en relisant le code, pas par Sam) | gênant | https://github.com/mathias903/m291-mathias3/commit/a091d4a0834fcad30462d3873ad3a47409d5822a |
 
 ## 4. Nouveau test
 
+Deuxième passage le 15 décembre 2026, après les corrections, sur une copie locale du site, avec le même script que pour la partie 1.
+
 | N° | Avant | Après | OK ? |
 | --- | --- | --- | --- |
+| 1 | 1 carte : « Valorant » | 1 carte : « Valorant » | oui |
+| 2 | 0 carte, le message et le bouton « Tout montrer » | 0 carte, le message et le bouton « Tout montrer » | oui |
+| 3 | Les deux erreurs dans `#erreurs` | Les deux erreurs dans `#erreurs` | oui |
+| 4 | « ab » refusé, « abc » accepté | « ab » refusé, « abc » accepté | oui |
+| 5 | Refusé avec le message des 3 caractères | Refusé avec le message des 3 caractères | oui |
+| 6 | 1 carte : « Valorant » | 1 carte : « Valorant » | oui |
