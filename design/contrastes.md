@@ -25,4 +25,4 @@ Mesures faites le 15 décembre 2026 avec l'aide de Claude. Les ratios viennent d
 
 **Maquette finale, touche Tab depuis le haut :** la recherche, les six filtres, les six cartes, puis « Appliquer à mes appareils ». L'ordre suit la lecture. Chaque élément montre un contour blanc de 3 px.
 
-**Sur le site :** la tâche de Noah se fait sans souris. Depuis l'accueil : « Choisir mon jeu », la recherche, « valorant », la carte, puis « Appliquer à mes appareils ». Le message « Config « Valorant » appliquée » s'affiche. Il faut 31 appuis sur Tab, surtout pour passer le menu du haut et les filtres.
+**Sur le site :** la tâche de Noah se fait sans souris. Depuis l'accueil : « Choisir mon jeu », la recherche, « valorant », la carte, puis « Appliquer à mes appareils ». Le message « Config « Valorant » appliquée » s'affiche. Il faut 32 appuis sur Tab, surtout pour passer le menu du haut et les filtres.
