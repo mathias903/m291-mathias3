@@ -4,10 +4,10 @@
     "nom": "Counter-Strike 2",
     "court": "CS2",
     "categorie": "fps",
-    "description": "Précision maximale pour tenir les angles et faire des one-taps.",
+    "description": "Des réglages précis et adaptés aux personnes visant la précision maximale.",
     "pourquoi": [
       "400 DPI et une sensibilité de 2 : le standard des pros pour viser au bras.",
-      "Rapid Trigger à 0,1 mm pour des counter-strafes instantanés.",
+      "Rapid Trigger à 0,1 mm : ton personnage s'arrête net, donc ton tir part droit.",
       "Son stéréo et égaliseur FPS : les pas ressortent sans écho artificiel."
     ],
     "couverture": ["#f59e0b", "#3b2203"],
@@ -22,7 +22,7 @@
     "nom": "Valorant",
     "court": "VAL",
     "categorie": "fps",
-    "description": "Réglages compétitifs pour les duels et les peeks rapides.",
+    "description": "Pour toujours gagner ses duels.",
     "pourquoi": [
       "800 DPI × 0,35 = 280 eDPI, dans la moyenne des joueurs Radiant.",
       "Snap Tap : la dernière direction gagne, ton personnage s'arrête net pour tirer.",
