@@ -331,16 +331,16 @@
           <div class="two-cols">
             <div class="panel switch-panel">
               <h3>Point d'activation</h3>
-              <svg id="switch-svg" viewBox="0 0 260 220" aria-hidden="true" focusable="false">
+              <svg id="switch-svg" viewBox="0 0 270 220" aria-hidden="true" focusable="false">
                 <rect x="70" y="190" width="120" height="14" rx="4" fill="#1c1f27"/>
                 <rect x="112" y="40" width="36" height="160" rx="6" fill="#15171e" stroke="#2a2e39"/>
                 <g class="sw-cap"><rect x="62" y="6" width="136" height="30" rx="8" fill="var(--accent)"/><rect x="66" y="9" width="128" height="12" rx="5" fill="#fff" opacity=".25"/><rect x="122" y="36" width="16" height="40" rx="3" fill="#cfd6e6"/></g>
                 <line x1="40" x2="220" y1="30" y2="30" stroke="#3a3f4d" stroke-dasharray="4 4"/>
-                <text x="40" y="24" class="sw-txt">0 mm</text>
+                <text x="2" y="34" class="sw-txt">0 mm</text>
                 <line x1="40" x2="220" y1="180" y2="180" stroke="#3a3f4d" stroke-dasharray="4 4"/>
-                <text x="40" y="196" class="sw-txt">4 mm</text>
+                <text x="2" y="184" class="sw-txt">4 mm</text>
                 <line id="switch-act" x1="40" x2="220" y1="75" y2="75" class="sw-act"/>
-                <text id="switch-act-txt" x="222" y="70" class="sw-txt act" text-anchor="end">Activation</text>
+                <text id="switch-act-txt" x="156" y="70" class="sw-txt act">Activation</text>
               </svg>
               <div class="slider"><label for="kb-act">Profondeur d'activation <output id="kb-act-out"></output></label><input type="range" id="kb-act" min="0.1" max="4" step="0.1"><p class="hint">0,1 mm = la touche réagit dès que tu l'effleures. 4 mm = il faut l'enfoncer à fond.</p></div>
               <p class="big-stat">Gain de réaction estimé <b id="kb-gain">–</b><span>par rapport à un clavier mécanique classique</span></p>
