@@ -7,8 +7,7 @@
 <meta name="description" content="T1AS Control, l'appli pour régler tous tes appareils T1AS : PC, clavier, souris, casque et lampe. Éclairage RGB, touches, DPI, égaliseur, profils de jeu.">
 <meta name="theme-color" content="#07080c">
 <link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="polices/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body class="app-body">
@@ -594,7 +593,7 @@
     </div>
     <div class="toolbar">
       <div class="chips-app filtres" id="cfg-filtres" role="group" aria-label="Catégories"></div>
-      <div class="search"><label for="cfg-search" class="sr-only">Chercher un jeu</label><span data-icon="search"></span><input type="text" id="cfg-search" class="app-input" placeholder="Chercher un jeu…" autocomplete="off"><button type="button" id="cfg-effacer" class="search-x"><span data-icon="x"></span><span class="sr-only">Effacer la recherche</span></button></div>
+      <div class="search"><label for="cfg-search" class="sr-only">Chercher un jeu</label><img src="icones/loupe.svg" alt="" class="ic" width="18" height="18"><input type="text" id="cfg-search" class="app-input" placeholder="Chercher un jeu…" autocomplete="off"><button type="button" id="cfg-effacer" class="search-x"><img src="icones/effacer.svg" alt="" class="ic" width="20" height="20"><span class="sr-only">Effacer la recherche</span></button></div>
     </div>
     <div class="cfg-layout">
       <div>

@@ -2,6 +2,8 @@
    T1AS Control 2.0 · appli pour tous les appareils T1AS
    PC, clavier, souris, casque, lampe · thème sombre moderne
    ========================================================= */
+@font-face { font-family: "Inter"; src: url("../polices/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
 :root {
   color-scheme: dark;
   --ff: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
