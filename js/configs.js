@@ -225,12 +225,12 @@ document.addEventListener("DOMContentLoaded", function () {
     var inc = {};
     $$("#cfg-detail [data-inc]").forEach(function (i) { inc[i.getAttribute("data-inc")] = i.checked && !i.disabled; });
     var etapes = [];
-    if (inc.pc) etapes.push(["pc", function () { D.pc.appliquer(c.pc, inc.couleur ? c.couleur : null); }]);
-    else if (inc.couleur) etapes.push(["pc", function () { D.pc.appliquer({}, c.couleur); }]);
-    if (inc.souris) etapes.push(["souris", function () { D.souris.appliquer(c.souris, inc.couleur ? c.couleur : null); }]);
-    if (inc.clavier) etapes.push(["clavier", function () { D.clavier.appliquer(c.clavier, inc.couleur ? c.couleur : null); }]);
-    if (inc.casque) etapes.push(["casque", function () { D.casque.appliquer(c.casque, inc.couleur ? c.couleur : null); }]);
-    if (inc.couleur) etapes.push(["rgb", function () {}]);
+    if (inc.pc) etapes.push(["pc", function () { D.pc.appliquer(c.pc, inc.rgb ? c.couleur : null); }]);
+    else if (inc.rgb) etapes.push(["pc", function () { D.pc.appliquer({}, c.couleur); }]);
+    if (inc.souris) etapes.push(["souris", function () { D.souris.appliquer(c.souris, inc.rgb ? c.couleur : null); }]);
+    if (inc.clavier) etapes.push(["clavier", function () { D.clavier.appliquer(c.clavier, inc.rgb ? c.couleur : null); }]);
+    if (inc.casque) etapes.push(["casque", function () { D.casque.appliquer(c.casque, inc.rgb ? c.couleur : null); }]);
+    if (inc.rgb) etapes.push(["rgb", function () {}]);
     if (inc.lampe && c.lampe) etapes.push(["lampe", function () { D.lampe.appliquer(c.lampe); }]);
     if (!etapes.length) { $("#cfg-msg").textContent = "Coche au moins un appareil."; return; }
     enCours = true;
