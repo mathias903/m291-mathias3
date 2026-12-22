@@ -97,7 +97,7 @@ Mis à jour le 15 décembre 2026.
 | 8. Créativité | trois éléments et une alternative écartée | |
 | 9. Rendu professionnel | en cours | repasser les 8 contrôles sur le site publié |
 | 10. HTML, CSS, JavaScript seuls | fait | |
-| 11. Release | pas commencé | à la dernière séance |
+| 11. Release | fait le 22 décembre 2026, copie du commit ad13901 | |
 
 ## Journal de travail
 
