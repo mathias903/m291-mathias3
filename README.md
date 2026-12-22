@@ -112,3 +112,5 @@ T1AS Control a été développé dans un dossier sur mon PC, hors du dépôt, pu
 ## Autres dossiers du dépôt
 
 `t1as-accessibilite-s08/` est l'ancien site T1AS pour les PME. Les dossiers `e1-…`, `s10-…` et `s13-…` sont des exercices du module.
+
+`exercices/` contient tous mes exercices du module, de la semaine 1 à la semaine 13, et l'application Parquet. Le tableau « Où sont les exercices » de `exercices/README.md` dit où trouver chaque semaine. Ils viennent de mon autre dépôt, https://github.com/mathias903/m291-mathias-exercices.
