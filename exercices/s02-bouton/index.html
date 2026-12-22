@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le bouton qui change — semaine 2</title>
+  <link rel="icon" href="data:,">
+  <style>
+    /* Mise en page : on n'y touche pas pendant l'exercice. */
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f3eb;
+      color: #1a1a1a;
+      padding: 2rem 1.25rem;
+      line-height: 1.5;
+    }
+    main { max-width: 36rem; margin: 0 auto; }
+    h1 { color: #0f4c5c; }
+
+    /* Le bouton à faire changer. Son id est "magic" : citez-le dans votre prompt. */
+    #magic {
+      font-size: 1.15rem;
+      min-height: 44px;
+      padding: 0.75rem 1.25rem;
+      border: 2px solid #1a1a1a;
+      border-radius: 6px;
+      background: #d9d0c3;
+      color: #1a1a1a;
+      cursor: pointer;
+    }
+  </style>
+
+</head>
+<body>
+  <main>
+    <h1>Le bouton qui change</h1>
+    <p>Ce bouton est gris. Quand on clique dessus, il doit changer de couleur. Ce n'est pas vous qui écrivez le code : vous le demandez à une IA, puis vous vérifiez.</p>
+    <button type="button" id="magic">Cliquez-moi</button>
+  </main>
+  <script>
+    const bouton = document.getElementById("magic");
+    bouton.addEventListener("click", function () {
+      bouton.style.background = "#0f4c5c";
+      bouton.style.color = "#ffffff";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+/* Phare : écran Liste, livré par l'agence. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #FAFAF7;
+  color: #14213D;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.entete {
+  padding: 24px 20px 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  color: #14213D;
+}
+
+.accroche {
+  margin: 4px 0 0;
+  color: #3D4A63;
+}
+
+.ecran {
+  padding: 16px 20px 32px;
+}
+
+.recherche {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  color: #3D4A63;
+}
+
+input {
+  width: 400px;
+  min-height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 17px;
+  color: #14213D;
+  background: #FFFFFF;
+  border: 1px solid #3D4A63;
+  border-radius: 4px;
+}
+
+.filtre {
+  min-height: 44px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: #0B5F86;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.compte {
+  margin: 24px 0 12px;
+  color: #2B8CBE;
+}
+
+.liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste li {
+  width: 100%;
+}
+
+.carte {
+  display: block;
+  min-height: 44px;
+  padding: 16px;
+  color: inherit;
+  text-decoration: none;
+  background: #FFFFFF;
+  border: 1px solid #D5D9E0;
+  border-radius: 4px;
+}
+
+.nom {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 19px;
+  font-weight: 600;
+  color: #14213E;
+}
+
+.infos {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 14px;
+  color: #3D4A63;
+}
+
+.etat {
+  font-weight: 600;
+}
+
+.ouvert {
+  color: #1E6B3A;
+}
+
+.ferme {
+  color: #8C2F1B;
+}
+
+.filtre:focus-visible,
+.carte:focus-visible {
+  outline: 3px solid #0B5F86;
+  outline-offset: 2px;
+}

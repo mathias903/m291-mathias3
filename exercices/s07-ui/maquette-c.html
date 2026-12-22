@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phare · maquette C</title> <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --fond: #10142B;
+      --surface: #1C2245;
+      --texte: #FFFFFF;
+      --texte-doux: #6E7391;
+      --accent: #FFD23F;
+      --ouvert: #3DDC84;
+      --ferme: #FF5A5F;
+      --police: "Arial Black", "Arial Bold", Gadget, sans-serif;
+      --coin: 0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #05060F; font-family: Arial, sans-serif; color: var(--texte); }
+    .ecran { max-width: 390px; min-height: 100vh; margin: 0 auto; background: var(--fond); padding: 20px 18px 32px; }
+    .haut { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    h1 { font-family: var(--police); font-size: 44px; text-transform: uppercase; letter-spacing: -1px; margin: 0; color: var(--accent); }
+    .connexion { font-size: 16px; font-weight: 700; color: var(--fond); background: var(--accent); padding: 12px 14px; border-radius: var(--coin); text-decoration: none; }
+    .lien-filtre { display: inline-block; font-size: 12px; color: var(--accent); margin-bottom: 18px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { margin: 0 0 10px; }
+    a.carte { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 16px; background: var(--surface); border-left: 6px solid var(--accent); color: inherit; text-decoration: none; }
+    .point { flex: 0 0 14px; height: 14px; border-radius: 50%; }
+    .point.ouvert { background: var(--ouvert); }
+    .point.ferme { background: var(--ferme); }
+    .nom { display: block; font-family: var(--police); font-size: 18px; text-transform: uppercase; }
+    .infos { display: block; font-size: 12px; color: var(--texte-doux); margin-top: 4px; }
+    input { width: 100%; min-height: 48px; margin-top: 18px; font: inherit; font-size: 17px; padding: 0 14px; border: 2px solid var(--accent); border-radius: var(--coin); background: transparent; color: var(--texte); }
+    input::placeholder { color: #B9BCD0; }
+  </style>
+
+</head>
+<body>
+  <main class="ecran">
+    <div class="haut">
+      <h1>Phare</h1>
+      <a class="connexion" href="#">Se connecter</a>
+    </div>
+    <a class="lien-filtre" href="#">ouvert maintenant</a>
+    <ul>
+      <li><a class="carte" href="#"><span class="point ouvert"></span><span><span class="nom">Bibliothèque de la gare</span><span class="infos">Gare · Bruit 2 sur 5</span></span></a></li>
+      <li><a class="carte" href="#"><span class="point ferme"></span><span><span class="nom">Salle d'étude du gymnase</span><span class="infos">Chauderon · Bruit 1 sur 5</span></span></a></li>
+      <li><a class="carte" href="#"><span class="point ouvert"></span><span><span class="nom">Café du Flon</span><span class="infos">Flon · Bruit 3 sur 5</span></span></a></li>
+      <li><a class="carte" href="#"><span class="point ouvert"></span><span><span class="nom">Médiathèque d'Ouchy</span><span class="infos">Ouchy · Bruit 1 sur 5</span></span></a></li>
+    </ul>
+    <input id="q" type="search" placeholder="Nom ou quartier…" aria-label="Chercher un lieu">
+  </main>
+</body>
+</html>

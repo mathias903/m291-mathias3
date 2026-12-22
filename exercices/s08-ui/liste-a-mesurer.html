@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phare · liste à mesurer</title> <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --fond: #FAFAF7;
+      --surface: #FFFFFF;
+      --texte: #14213D;
+      --texte-doux: #3D4A63;
+      --etiquette: #8A93A6;
+      --compte: #7C8698;
+      --accent: #2B8CBE;
+      --ouvert: #3FA45B;
+      --ferme: #8C2F1B;
+      --bord: #D5D9E0;
+      --police: system-ui, "Segoe UI", Arial, sans-serif;
+      --coin: 4px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E6E8EC; font-family: var(--police); color: var(--texte); }
+    .ecran { max-width: 390px; min-height: 100vh; margin: 0 auto; background: var(--fond); padding: 24px 20px 32px; }
+    h1 { font-size: 28px; font-weight: 600; margin: 0 0 20px; }
+    label { display: block; font-size: 16px; margin-bottom: 6px; color: var(--etiquette); }
+    input { width: 100%; min-height: 44px; font: inherit; font-size: 17px; padding: 0 14px; border: 1px solid var(--bord); border-radius: var(--coin); background: var(--surface); color: var(--texte); }
+    .filtre { display: block; width: 100%; min-height: 44px; margin: 14px 0 20px; font: inherit; font-size: 17px; font-weight: 600; color: #FFFFFF; background: var(--accent); border: 0; border-radius: var(--coin); cursor: pointer; }
+    .compte { font-size: 24px; font-weight: 400; color: var(--compte); margin: 0 0 12px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { margin: 0 0 12px; }
+    a.carte { display: block; min-height: 44px; padding: 16px; background: var(--surface); border: 1px solid var(--bord); border-radius: var(--coin); color: inherit; text-decoration: none; }
+    .nom { display: block; font-size: 19px; font-weight: 600; margin-bottom: 8px; }
+    .infos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 16px; color: var(--texte-doux); }
+    .pastille { font-size: 16px; font-weight: 600; color: #FFFFFF; padding: 2px 10px; border-radius: 999px; }
+    .ouvert { background: var(--ouvert); }
+    .ferme { background: var(--ferme); }
+    .filtre:focus, a.carte:focus { outline: none; }
+  </style>
+
+</head>
+<body>
+  <main class="ecran">
+    <h1>Phare</h1>
+    <label for="q">Chercher un lieu</label>
+    <input id="q" type="search" placeholder="Nom ou quartier…">
+    <button class="filtre" type="button">Ouvert maintenant</button>
+    <p class="compte">4 lieux trouvés</p>
+    <ul>
+      <li><a class="carte" href="#"><span class="nom">Bibliothèque de la gare</span><span class="infos"><span>Gare</span><span class="pastille ouvert">Ouvert</span><span>Bruit 2 sur 5</span></span></a></li>
+      <li><a class="carte" href="#"><span class="nom">Salle d'étude du gymnase</span><span class="infos"><span>Chauderon</span><span class="pastille ferme">Fermé</span><span>Bruit 1 sur 5</span></span></a></li>
+      <li><a class="carte" href="#"><span class="nom">Café du Flon</span><span class="infos"><span>Flon</span><span class="pastille ouvert">Ouvert</span><span>Bruit 3 sur 5</span></span></a></li>
+      <li><a class="carte" href="#"><span class="nom">Médiathèque d'Ouchy</span><span class="infos"><span>Ouchy</span><span class="pastille ouvert">Ouvert</span><span>Bruit 1 sur 5</span></span></a></li>
+    </ul>
+  </main>
+</body>
+</html>

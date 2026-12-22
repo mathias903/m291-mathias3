@@ -1,0 +1,327 @@
+:root {
+  --fond: #0B1020;
+  --surface: #161D36;
+  --texte: #F5F1E8;
+  --texte-doux: #8A93B5;
+  --accent: #FF7A1A;
+  --erreur: #FF8A80;
+  --police: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --coin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* En-tête : un seul axe (titre puis phrase) */
+.entete {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 20px 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+
+.phrase {
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+.ecran {
+  padding: 20px 20px 32px;
+}
+
+/* Recherche : un seul axe (colonne sur téléphone) */
+.recherche {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.recherche-ligne {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--texte);
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: var(--coin);
+}
+
+input::placeholder {
+  color: var(--texte-doux);
+}
+
+.filtre {
+  min-height: 48px;
+  padding: 0 20px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  background: transparent;
+  border: 2px solid var(--accent);
+  border-radius: var(--coin);
+  cursor: pointer;
+}
+
+.filtre[aria-pressed="true"] {
+  color: var(--fond);
+  background: var(--accent);
+}
+
+#aucun-resultat {
+  font-weight: 600;
+}
+
+/* Liste : deux axes (lignes et colonnes de cartes), donc une grille */
+.liste {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Carte : un seul axe (de haut en bas) */
+.carte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  padding: 14px 16px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--surface);
+  border-left: 6px solid var(--accent);
+}
+
+.equipes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.equipe {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.role,
+.jour {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--texte-doux);
+}
+
+.heure {
+  font-size: 26px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.etiquette {
+  padding: 2px 10px;
+  font-weight: 700;
+  border-radius: var(--coin);
+}
+
+.avant {
+  color: var(--fond);
+  background: var(--accent);
+}
+
+.nuit {
+  color: var(--texte-doux);
+  border: 1px solid var(--texte-doux);
+}
+
+.ajouter {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 12px 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Formulaire « Ajouter un match » : un seul axe (de haut en bas) */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 24px;
+  padding: 20px 16px;
+  background: var(--surface);
+}
+
+.formulaire h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.formulaire label {
+  margin-top: 8px;
+}
+
+.formulaire input {
+  background: var(--fond);
+}
+
+#erreurs {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  font-weight: 600;
+  color: var(--erreur);
+}
+
+.formulaire button {
+  min-height: 48px;
+  margin-top: 8px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--fond);
+  background: var(--accent);
+  border: 0;
+  border-radius: var(--coin);
+  cursor: pointer;
+}
+
+.retour {
+  align-self: flex-start;
+  padding: 12px 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--texte);
+  outline-offset: 2px;
+}
+
+/* Écran large : à partir de 45rem (720 px) */
+@media (min-width: 45rem) {
+  .entete,
+  .ecran {
+    max-width: 60rem;
+    margin: 0 auto;
+  }
+
+  .recherche-ligne {
+    flex-direction: row;
+  }
+
+  .recherche-ligne .champ {
+    flex: 1;
+  }
+
+  .liste {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ----- Semaine 14 : les icônes ----- */
+
+.champ {
+  display: flex;
+  gap: 8px;
+}
+
+.champ input {
+  flex: 1;
+}
+
+.icone {
+  vertical-align: middle;
+  margin-right: 0.4em;
+}
+
+.bouton-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  background: var(--surface);
+  border: 2px solid var(--texte-doux);
+  border-radius: var(--coin);
+  cursor: pointer;
+}
+
+/* ----- Semaine 13 : trois micro-interactions ----- */
+
+button {
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  box-shadow: 0 0 0 4px #FFC59A;
+}
+
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.carte {
+  animation: apparaitre 0.25s ease-out;
+}
+
+#erreurs:not(:empty) {
+  animation: apparaitre 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+  .carte {
+    animation: none;
+  }
+  #erreurs:not(:empty) {
+    animation: none;
+  }
+}

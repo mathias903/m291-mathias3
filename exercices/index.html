@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parquet · les matchs NBA à l'heure suisse</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="entete">
+    <h1>Parquet</h1>
+    <p class="phrase">Les matchs NBA de la semaine, à l'heure suisse</p>
+  </header>
+
+  <main class="ecran">
+    <div class="recherche">
+      <label for="recherche">Chercher une équipe</label>
+      <div class="recherche-ligne">
+        <div class="champ">
+          <input type="search" id="recherche" placeholder="Lakers, Celtics…">
+          <button type="button" class="bouton-icone" id="effacer">
+            <img src="icones/fermer.svg" alt="Effacer la recherche" width="20" height="20">
+          </button>
+        </div>
+        <button type="button" class="filtre" id="filtre-avant-minuit" aria-pressed="false">Avant minuit</button>
+      </div>
+    </div>
+
+    <p id="aucun-resultat" hidden>Aucun match avant minuit pour cette équipe cette semaine. Enlevez le filtre « Avant minuit » pour voir tous ses matchs.</p>
+    <p id="etat" role="status"></p>
+
+    <ul class="liste" id="liste-cartes"></ul>
+
+    <a class="ajouter" href="#ajouter">+ Ajouter un match</a>
+
+    <form id="ajouter" class="formulaire">
+      <h2>Ajouter un match</h2>
+      <label for="champ-domicile">Équipe à domicile</label>
+      <input type="text" id="champ-domicile" name="domicile">
+      <label for="champ-exterieur">Équipe à l'extérieur</label>
+      <input type="text" id="champ-exterieur" name="exterieur">
+      <p id="erreurs" aria-live="polite"></p>
+      <button type="submit"><img src="icones/plus.svg" alt="" width="20" height="20" class="icone">Ajouter le match</button>
+      <a class="retour" href="#">← Matchs</a>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
